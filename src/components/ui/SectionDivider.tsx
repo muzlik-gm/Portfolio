@@ -24,14 +24,15 @@ export function SectionDivider({
         viewport={{ once: true }}
         transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
       >
-        <img 
+        <img
           src={imageSrc}
           alt=""
           className={`w-full h-full object-cover ${flip ? 'transform rotate-180' : ''}`}
-          style={{ 
+          style={{
             filter: 'hue-rotate(20deg) saturate(0.8)',
           }}
           loading="lazy"
+          decoding="async"
         />
       </motion.div>
       

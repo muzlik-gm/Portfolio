@@ -33,10 +33,10 @@ export function AboutSection() {
   }, [isIntersecting, prefersReducedMotion]);
 
   const skillCategories = [
-    { id: 'frontend', label: 'Frontend', color: 'from-primary to-secondary' },
-    { id: 'backend', label: 'Backend', color: 'from-accent to-neutral' },
-    { id: 'game', label: 'Game Dev', color: 'from-secondary to-accent' },
-    { id: 'tools', label: 'Tools', color: 'from-neutral to-primary' },
+    { id: 'frontend', label: 'Frontend' },
+    { id: 'backend', label: 'Backend' },
+    { id: 'game', label: 'Game Dev' },
+    { id: 'tools', label: 'Tools' },
   ];
 
   return (
@@ -233,7 +233,7 @@ export function AboutSection() {
             
             <div className="relative">
               {/* Timeline Line - Hide on mobile, show on larger screens */}
-              <div className="hidden md:block absolute left-6 top-0 bottom-0 w-1 bg-[#8b635c]" />
+              <div className="hidden md:block absolute left-6 top-0 bottom-0 w-1 bg-accent" />
 
               {/* Timeline Items */}
               <div className="space-y-6 md:space-y-8">
@@ -245,14 +245,14 @@ export function AboutSection() {
                     className="relative flex flex-col md:flex-row items-start gap-4 md:gap-6"
                   >
                     {/* Timeline Dot - Adjust positioning for mobile */}
-                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-[#8b635c]">
+                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-accent">
                       <span className="text-foreground font-bold text-sm">
                         {item.year.slice(-2)}
                       </span>
                     </div>
 
                     {/* Timeline Content - Full width on mobile, flex-1 on larger screens */}
-                    <div className="w-full md:flex-1 bg-surface/20 backdrop-blur-sm rounded-xl p-4 md:p-6 border-2 border-[#8b635c]/50 hover:border-[#8b635c]/80 transition-colors">
+                    <div className="w-full md:flex-1 bg-surface/20 backdrop-blur-sm rounded-xl p-4 md:p-6 border-2 border-accent/50 hover:border-accent/80 transition-colors">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
                         <Typography variant="body" className="font-semibold text-foreground">
                           {item.title}
@@ -297,8 +297,8 @@ export function AboutSection() {
                   transition={{ delay: categoryIndex * 0.1 }}
                   className="space-y-4"
                 >
-                  <div className="bg-accent p-4 rounded-xl text-center border border-accent">
-                    <Typography variant="body" className="font-semibold text-background">
+                  <div className="bg-surface/30 backdrop-blur-sm rounded-xl p-4 text-center border border-accent/30">
+                    <Typography variant="body" className="font-semibold text-foreground">
                       {category.label}
                     </Typography>
                   </div>

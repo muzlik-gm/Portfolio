@@ -57,6 +57,21 @@ html {
   zoom: 0.8;
 }
 
+/* Performance optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU acceleration for animations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
@@ -231,18 +246,12 @@ select:focus {
   z-index: 1;
 }
 
-/* Animated grid for special sections */
+/* Static grid - animation disabled for performance */
 .animated-grid {
   background-image: 
-    linear-gradient(rgba(139, 99, 92, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(139, 99, 92, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(139, 99, 92, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 99, 92, 0.02) 1px, transparent 1px);
   background-size: 30px 30px;
-  animation: gridMove 20s linear infinite;
-}
-
-@keyframes gridMove {
-  0% { background-position: 0 0; }
-  100% { background-position: 30px 30px; }
 }
 
 /* Grid pattern refinements */

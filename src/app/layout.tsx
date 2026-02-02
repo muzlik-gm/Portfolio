@@ -4,11 +4,13 @@ import { WebVitals } from "@/components/performance";
 import { PersonStructuredData, WebsiteStructuredData } from "@/components/seo/StructuredData";
 import "./globals.css";
 
+// Optimized font loading - only load weights actually used
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"], // Removed unused 300 weight
   variable: "--font-inter",
   display: "swap",
+  preload: true, // Explicit preload for better performance
 });
 
 export const metadata: Metadata = {

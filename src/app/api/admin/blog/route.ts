@@ -61,36 +61,40 @@ export async function GET(request: NextRequest) {
     const sort: any = {};
     sort[sortBy] = sortOrder === 'desc' ? -1 : 1;
 
-    // Get posts with pagination
+    // Get posts with pagination - optimized with projection and lean
     const posts = await Content.find(query)
       .populate('author', 'firstName lastName email')
       .sort(sort)
       .skip(skip)
       .limit(limit)
-      .select('-versions'); // Exclude versions from list view
+      .select('-versions -content') // Exclude heavy fields from list view
+      .hint({ type: 1, status: 1, [sortBy]: sort[sortBy] }) // Add index hint
+      .lean(); // Use lean queries for better performance
 
-    // Get total count for pagination
-    const total = await Content.countDocuments(query);
+    // Get total count for pagination - optimized with hint
+    const total = await Content.find(query)
+      .hint({ type: 1, status: 1 })
+      .countDocuments();
 
-    // Transform data to match expected format
-    const transformedPosts = posts.map(post => ({
+    // Transform data to match expected format - optimized mapping
+    const transformedPosts = posts.map((post: any) => ({
       id: post._id.toString(),
       title: post.title,
       slug: post.slug,
       excerpt: post.excerpt,
-      content: post.content,
+      content: null, // Excluded for performance in list view
       author: post.author,
       status: post.status,
       type: post.type,
-      tags: post.tags,
-      categories: post.categories,
+      tags: post.tags || [],
+      categories: post.categories || [],
       featuredImage: post.featuredImage,
       seoTitle: post.seoTitle,
       seoDescription: post.seoDescription,
       publishedAt: post.publishedAt,
       createdAt: post.createdAt,
       updatedAt: post.updatedAt,
-      versionCount: post.versions?.length || 0
+      versionCount: 0 // Excluded for performance
     }));
 
     return NextResponse.json({

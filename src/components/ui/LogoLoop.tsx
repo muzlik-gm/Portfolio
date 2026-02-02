@@ -80,6 +80,7 @@ export default function LogoLoop({
                     alt={logo.alt || ''}
                     className="h-full w-auto object-contain"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
               </a>
@@ -95,6 +96,7 @@ export default function LogoLoop({
                     alt={logo.alt || ''}
                     className="h-full w-auto object-contain"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
               </>

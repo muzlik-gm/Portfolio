@@ -31,14 +31,14 @@ export function LoadingAnimation() {
           className="fixed inset-0 z-50 bg-background flex items-center justify-center"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 0.5, ease: "easeOut" }} // Simplified transition
         >
           <div className="text-center space-y-8">
-            {/* Logo Animation */}
+            {/* Logo Animation - Optimized */}
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
+              transition={{ duration: 0.4, ease: "easeOut" }} // Faster transition
             >
               <Typography variant="hero" className="text-accent">
                 H
@@ -67,24 +67,24 @@ export function LoadingAnimation() {
               </motion.div>
             </div>
 
-            {/* Floating Elements */}
+            {/* Floating Elements - Reduced for performance */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {Array.from({ length: 6 }).map((_, i) => (
+              {Array.from({ length: 4 }).map((_, i) => ( // Reduced from 6 to 4
                 <motion.div
                   key={i}
                   className="absolute w-2 h-2 bg-accent/30 rounded-full"
                   style={{
-                    left: `${20 + i * 15}%`,
-                    top: `${30 + (i % 2) * 40}%`,
+                    left: `${25 + i * 20}%`, // Spread further apart
+                    top: `${35 + (i % 2) * 30}%`,
                   }}
                   animate={{
-                    y: [0, -20, 0],
-                    opacity: [0.3, 0.8, 0.3],
+                    y: [0, -15, 0], // Reduced movement
+                    opacity: [0.3, 0.6, 0.3], // Reduced opacity range
                   }}
                   transition={{
-                    duration: 2 + i * 0.5,
+                    duration: 3 + i * 0.7, // Increased duration for less frequent updates
                     repeat: Infinity,
-                    delay: i * 0.2,
+                    delay: i * 0.3, // Increased delay
                     ease: "easeInOut",
                   }}
                 />

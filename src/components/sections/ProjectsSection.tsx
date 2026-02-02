@@ -22,13 +22,13 @@ export function ProjectsSection() {
     triggerOnce: true
   });
 
-  // Apply card reveal animations
+  // Simplified card animations for performance
   useEffect(() => {
     if (!prefersReducedMotion && isIntersecting && projectsRef.current) {
       const cards = projectsRef.current.querySelectorAll('.project-card');
       createCardRevealAnimation(cards, {
-        stagger: 120,
-        delay: 200
+        stagger: 60,
+        delay: 100
       });
     }
   }, [isIntersecting, prefersReducedMotion]);

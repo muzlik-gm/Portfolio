@@ -29,24 +29,24 @@ export function HeroSection() {
     triggerOnce: true
   });
 
-  // Apply word-by-word reveal animations
+  // Simplified animations for performance
   useEffect(() => {
     if (!prefersReducedMotion && isIntersecting) {
       if (nameRef.current) {
         const letters = nameRef.current.querySelectorAll('.hero-letter');
         createWordRevealAnimation(letters, {
-          stagger: 80,
-          rotationalBias: true,
-          delay: 200
+          stagger: 50,
+          rotationalBias: false,
+          delay: 100
         });
       }
 
       if (taglineRef.current) {
         const words = taglineRef.current.querySelectorAll('.tagline-word');
         createWordRevealAnimation(words, {
-          stagger: 120,
-          rotationalBias: true,
-          delay: 800
+          stagger: 60,
+          rotationalBias: false,
+          delay: 300
         });
       }
     }
@@ -190,44 +190,14 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* Holographic Ring around robot area */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border-2 border-accent/20"
-          animate={prefersReducedMotion ? undefined : {
-            rotate: 360,
-            scale: [1, 1.05, 1],
-          }}
-          transition={{ 
-            rotate: { duration: 20, repeat: Infinity, ease: "linear" },
-            scale: { duration: 4, repeat: Infinity, ease: "easeInOut" }
-          }}
-          style={{
-            background: 'radial-gradient(circle, transparent 60%, rgba(139, 99, 92, 0.05) 100%)',
-          }}
-        />
-
-        {/* Floating Tech Icons - repositioned around robot */}
-        <motion.div
-          className="absolute top-[35%] right-[28%] bg-accent/10 backdrop-blur-sm border border-accent/30 rounded-lg p-2"
-          animate={prefersReducedMotion ? undefined : {
-            y: [-10, 10, -10],
-            rotate: [-5, 5, -5],
-          }}
-          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        >
+        {/* Static Tech Icons - no animation for performance */}
+        <div className="absolute top-[35%] right-[28%] bg-accent/10 backdrop-blur-sm border border-accent/30 rounded-lg p-2">
           <FileCode2 className="w-5 h-5 text-accent" />
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="absolute bottom-[35%] right-[20%] bg-primary/10 backdrop-blur-sm border border-primary/30 rounded-lg p-2"
-          animate={prefersReducedMotion ? undefined : {
-            y: [10, -10, 10],
-            rotate: [5, -5, 5],
-          }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        >
+        <div className="absolute bottom-[35%] right-[20%] bg-primary/10 backdrop-blur-sm border border-primary/30 rounded-lg p-2">
           <Server className="w-5 h-5 text-primary" />
-        </motion.div>
+        </div>
 
       </div>
       <div className="absolute top-24 left-6 md:left-12 z-10 max-w-md space-y-4" style={{ pointerEvents: 'auto' }}>
@@ -355,21 +325,15 @@ export function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Decorative Elements */}
+      {/* Static Decorative Elements - removed animations */}
       <div className="absolute top-1/4 left-10 opacity-30">
-        <Atom className="w-6 h-6 animate-pulse text-accent" />
+        <Atom className="w-6 h-6 text-accent" />
       </div>
       <div className="absolute top-1/3 right-16 opacity-40">
-        <FileCode2 
-          className="w-4 h-4 animate-pulse text-primary"
-          style={{ animationDelay: "1s" }}
-        />
+        <FileCode2 className="w-4 h-4 text-primary" />
       </div>
       <div className="absolute bottom-1/4 left-1/4 opacity-35">
-        <Server 
-          className="w-5 h-5 animate-pulse text-secondary"
-          style={{ animationDelay: "2s" }}
-        />
+        <Server className="w-5 h-5 text-secondary" />
       </div>
     </Section>
     </div>

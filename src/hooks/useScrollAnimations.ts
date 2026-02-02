@@ -198,203 +198,33 @@ export function useScrollAnimations() {
 
     initialized.current = true;
 
-    // Hero parallax animation - multiple layers (GSAP)
-    gsap.to(".hero-bg", {
-      yPercent: -50,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero-section",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
-
-    // Hero content parallax - more subtle (GSAP)
-    gsap.to(".hero-content", {
-      yPercent: -10,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero-section",
-        start: "top bottom",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
-
-    // Background elements parallax - simplified (GSAP)
-    gsap.utils.toArray(".parallax-bg").forEach((element: any) => {
-      gsap.to(element, {
-        yPercent: -20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 2,
-        },
-      });
-    });
-
-    // Floating elements parallax - remove rotation, add subtle movement (GSAP)
-    gsap.utils.toArray(".parallax-float").forEach((element: any, index) => {
-      gsap.to(element, {
-        yPercent: -30 + (index * 5),
-        ease: "none",
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        },
-      });
-    });
-
-    // Anime.js Background blur-out effects during section transitions
-    const backgroundElements = document.querySelectorAll('.section-background') as NodeListOf<HTMLElement>;
-    if (backgroundElements.length > 0) {
-      backgroundElements.forEach((element, index) => {
-        const { timeline, cleanup } = createBackgroundBlurEffect(element, {
-          blurStart: 0,
-          blurEnd: 8,
-          opacityStart: 1,
-          opacityEnd: 0.4
-        });
-
-        // Store cleanup function for later
-        if (cleanup) {
-          element.setAttribute('data-blur-cleanup', cleanup.toString());
-        }
-
-        // Apply GPU acceleration
-        applyGPUTransforms(element, {
-          translateZ: '0',
-          backfaceVisibility: 'hidden'
-        });
-      });
-    }
-
-    // Anime.js Slide-in animations for new elements
-    const slideInElements = document.querySelectorAll('.slide-in-element') as NodeListOf<HTMLElement>;
-    if (slideInElements.length > 0) {
-      slideInElements.forEach((element, index) => {
-        const direction = element.dataset.direction as 'left' | 'right' | 'top' | 'bottom' || 'bottom';
-        const { timeline, cleanup } = createSlideInAnimation(element, {
-          direction,
-          distance: 80,
-          stagger: index * 100
-        });
-
-        // Store cleanup function
-        if (cleanup) {
-          element.setAttribute('data-slide-cleanup', cleanup.toString());
-        }
-
-        // Apply GPU acceleration
-        applyGPUTransforms(element, {
-          translateZ: '0',
-          backfaceVisibility: 'hidden'
-        });
-      });
-    }
-
-    // Fade in animations for sections
+    // Simplified fade in animations for sections only
     gsap.utils.toArray(".fade-in-section").forEach((section: any) => {
       gsap.fromTo(
         section,
         {
           opacity: 0,
-          y: 60,
+          y: 30,
         },
         {
           opacity: 1,
           y: 0,
-          duration: 1,
+          duration: 0.6,
           ease: "power2.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 80%",
-            end: "bottom 20%",
-            toggleActions: "play none none reverse",
+            start: "top 85%",
+            toggleActions: "play none none none",
+            once: true,
           },
         }
       );
     });
 
-    // Staggered animations for project cards
+    // Simplified project card animations
     gsap.utils.toArray(".project-card").forEach((card: any, index) => {
       gsap.fromTo(
         card,
-        {
-          opacity: 0,
-          y: 40,
-          scale: 0.95,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-          delay: index * 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-    });
-
-    // Parallax background elements
-    gsap.utils.toArray(".parallax-slow").forEach((element: any) => {
-      gsap.to(element, {
-        yPercent: -20,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    gsap.utils.toArray(".parallax-medium").forEach((element: any) => {
-      gsap.to(element, {
-        yPercent: -50,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    gsap.utils.toArray(".parallax-fast").forEach((element: any) => {
-      gsap.to(element, {
-        yPercent: -80,
-        ease: "none",
-        scrollTrigger: {
-          trigger: element,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    });
-
-    // Text reveal animations
-    gsap.utils.toArray(".text-reveal").forEach((text: any) => {
-      const words = text.textContent.split(" ");
-      text.innerHTML = words
-        .map((word: string) => `<span class="word">${word}</span>`)
-        .join(" ");
-
-      gsap.fromTo(
-        text.querySelectorAll(".word"),
         {
           opacity: 0,
           y: 20,
@@ -402,13 +232,14 @@ export function useScrollAnimations() {
         {
           opacity: 1,
           y: 0,
-          duration: 0.6,
-          stagger: 0.1,
+          duration: 0.5,
+          delay: Math.min(index * 0.05, 0.3),
           ease: "power2.out",
           scrollTrigger: {
-            trigger: text,
-            start: "top 80%",
-            toggleActions: "play none none reverse",
+            trigger: card,
+            start: "top 90%",
+            toggleActions: "play none none none",
+            once: true,
           },
         }
       );
@@ -416,24 +247,8 @@ export function useScrollAnimations() {
 
     // Cleanup function
     return () => {
-      // Kill GSAP ScrollTrigger instances
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-
-      // Cleanup Anime.js timelines and scroll listeners
-      animeTimelines.current.forEach((timeline) => {
-        if (timeline && typeof timeline.pause === 'function') {
-          timeline.pause();
-        }
-      });
       animeTimelines.current.clear();
-
-      // Cleanup stored cleanup functions
-      document.querySelectorAll('[data-blur-cleanup]').forEach((element) => {
-        element.removeAttribute('data-blur-cleanup');
-      });
-      document.querySelectorAll('[data-slide-cleanup]').forEach((element) => {
-        element.removeAttribute('data-slide-cleanup');
-      });
     };
   }, []);
 }

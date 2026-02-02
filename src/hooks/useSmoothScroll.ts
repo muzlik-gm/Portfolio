@@ -7,20 +7,28 @@ export function useSmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // Initialize Lenis
+    // Initialize Lenis with performance optimizations
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Custom easing
+      duration: 0.8,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       infinite: false,
+      touchMultiplier: 1.5,
+      wheelMultiplier: 0.8,
     });
 
     lenisRef.current = lenis;
 
-    // Animation frame loop
+    // Throttled animation frame loop
     let rafId: number;
+    let lastTime = 0;
+    const throttle = 16; // ~60fps
+
     function raf(time: number) {
-      lenis.raf(time);
+      if (time - lastTime >= throttle) {
+        lenis.raf(time);
+        lastTime = time;
+      }
       rafId = requestAnimationFrame(raf);
     }
 

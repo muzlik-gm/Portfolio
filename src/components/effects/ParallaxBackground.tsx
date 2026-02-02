@@ -77,56 +77,9 @@ export function ParallaxBackground({
   }, [enableXY]);
 
   const handleScroll = useCallback(() => {
-    if (scrollTimeoutRef.current) {
-      clearTimeout(scrollTimeoutRef.current);
-    }
-
-    // Debounce scroll events and add delay
-    scrollTimeoutRef.current = setTimeout(() => {
-      const element = ref.current;
-      if (!element) return;
-
-      const scrolled = window.pageYOffset;
-      const scrollX = window.pageXOffset;
-
-      if (layers && layers.length > 0) {
-        // Multi-layer parallax
-        const layerElements = element.querySelectorAll('[data-parallax-layer]');
-        layers.forEach((layer, index) => {
-          const layerElement = layerElements[index] as HTMLElement;
-          if (layerElement) {
-            const { translateX, translateY } = calculateParallaxValues(
-              layer.speed,
-              scrolled,
-              scrollX
-            );
-
-            // Create smooth animation
-            if (animationRef.current) {
-              animationRef.current.pause();
-            }
-
-            animationRef.current = animate(layerElement, {
-              translateX: translateX + (layer.translateX || 0),
-              translateY: translateY + (layer.translateY || 0),
-              duration: 300,
-              easing: 'easeOutQuad'
-            });
-          }
-        });
-      } else {
-        // Single layer parallax
-        const { translateX, translateY } = calculateParallaxValues(speed, scrolled, scrollX);
-
-        animate(element, {
-          translateX: translateX,
-          translateY: translateY,
-          duration: 300,
-          easing: 'easeOutQuad'
-        });
-      }
-    }, 100 + Math.random() * 200); // Random delay between 100-300ms
-  }, [layers, speed, calculateParallaxValues]);
+    // Disabled for performance - parallax effects removed to prevent layout thrashing
+    return;
+  }, []);
 
   useEffect(() => {
     const element = ref.current;

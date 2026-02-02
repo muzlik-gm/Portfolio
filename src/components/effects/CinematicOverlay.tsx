@@ -1,39 +1,49 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 export function CinematicOverlay() {
   const [scrollY, setScrollY] = useState(0);
+  const animationFrameRef = useRef<number | undefined>(undefined);
 
   useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
+    const handleScroll = () => {
+      // Throttle scroll updates for better performance
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+
+      animationFrameRef.current = requestAnimationFrame(() => {
+        setScrollY(window.scrollY);
+      });
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (animationFrameRef.current) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
   }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-30 overflow-hidden">
-      {/* Subtle film grain effect */}
-      <div 
-        className="absolute inset-0 opacity-[0.015] mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-        }}
-      />
+      {/* Removed film grain effect for performance - it was causing layout thrashing */}
 
       {/* Cinematic vignette */}
       <div className="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-background/10" />
 
-      {/* Subtle light rays */}
+      {/* Reduced light rays from 2 to 1 for better performance */}
       <motion.div
         className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-primary/5 to-transparent"
         animate={{
           opacity: [0.3, 0.6, 0.3],
-          scaleY: [1, 1.2, 1],
+          scaleY: [1, 1.1, 1], // Reduced scale for performance
         }}
         transition={{
-          duration: 8,
+          duration: 12, // Increased duration to reduce animation frequency
           repeat: Infinity,
           ease: "easeInOut",
         }}
@@ -42,41 +52,24 @@ export function CinematicOverlay() {
         }}
       />
 
-      <motion.div
-        className="absolute top-0 right-1/3 w-px h-full bg-gradient-to-b from-transparent via-accent/5 to-transparent"
-        animate={{
-          opacity: [0.6, 0.3, 0.6],
-          scaleY: [1.2, 1, 1.2],
-        }}
-        transition={{
-          duration: 12,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2,
-        }}
-        style={{
-          transform: `translateY(${scrollY * -0.05}px)`,
-        }}
-      />
-
-      {/* Floating light particles */}
-      {Array.from({ length: 3 }).map((_, i) => (
+      {/* Floating light particles - reduced from 3 to 2 */}
+      {Array.from({ length: 2 }).map((_, i) => (
         <motion.div
           key={i}
           className="absolute w-1 h-1 bg-primary/20 rounded-full"
           style={{
-            left: `${20 + i * 30}%`,
-            top: `${10 + i * 20}%`,
+            left: `${20 + i * 40}%`, // Spread particles further apart
+            top: `${10 + i * 25}%`,
           }}
           animate={{
-            y: [0, -100, 0],
+            y: [0, -80, 0], // Reduced movement range
             opacity: [0, 0.6, 0],
-            scale: [1, 1.5, 1],
+            scale: [1, 1.3, 1], // Reduced scale change
           }}
           transition={{
-            duration: 15 + i * 5,
+            duration: 20 + i * 5, // Increased duration for less frequent updates
             repeat: Infinity,
-            delay: i * 3,
+            delay: i * 4,
             ease: "easeInOut",
           }}
         />

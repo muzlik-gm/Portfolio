@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Code2 } from "lucide-react";
 
 export function ProfileImage({ className = "" }: { className?: string }) {
   return (
@@ -31,7 +32,7 @@ export function ProfileImage({ className = "" }: { className?: string }) {
         >
           {/* Developer representation - static */}
           <div className="text-center space-y-2">
-            <span className="text-6xl opacity-80">👨‍💻</span>
+            <Code2 className="w-16 h-16 text-accent opacity-80 mx-auto" />
             <div className="text-2xl font-bold text-accent">H</div>
           </div>
           

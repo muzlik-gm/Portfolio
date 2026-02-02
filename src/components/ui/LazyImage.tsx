@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 
@@ -13,10 +13,10 @@ interface LazyImageProps {
   height?: number;
 }
 
-export function LazyImage({ 
-  src, 
-  alt, 
-  className = "", 
+export function LazyImage({
+  src,
+  alt,
+  className = "",
   placeholder = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PC9zdmc+",
   width,
   height
@@ -28,19 +28,25 @@ export function LazyImage({
     triggerOnce: true
   });
 
-  const handleLoad = () => {
+  const handleLoad = useCallback(() => {
     setIsLoaded(true);
-  };
+  }, []);
 
-  const handleError = () => {
+  const handleError = useCallback(() => {
     setHasError(true);
-  };
+  }, []);
+
+  // Memoize container style to prevent unnecessary recalculations
+  const containerStyle = useMemo(() => ({
+    width,
+    height
+  }), [width, height]);
 
   return (
-    <div 
-      ref={ref as React.RefObject<HTMLDivElement>} 
+    <div
+      ref={ref as React.RefObject<HTMLDivElement>}
       className={`relative overflow-hidden ${className}`}
-      style={{ width, height }}
+      style={containerStyle}
     >
       {/* Placeholder */}
       <motion.div
@@ -67,6 +73,7 @@ export function LazyImage({
           animate={{ opacity: isLoaded ? 1 : 0, scale: isLoaded ? 1 : 1.1 }}
           transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
           loading="lazy"
+          decoding="async"
         />
       )}
     </div>

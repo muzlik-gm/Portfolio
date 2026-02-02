@@ -124,24 +124,27 @@ export async function GET(request: NextRequest) {
     );
 
     // Get recent activities from Analytics and Content with caching (2 minutes TTL) - critical data, skip cache if Redis fails
+    // Optimized: Run queries in parallel but limit scope and add indexes hints
     const recentActivities = await getCachedData(
       `${cacheKey}:recentActivities`,
       () => Promise.all([
-        // Recent content updates
+        // Recent content updates - optimized query with projection and limit
         Content.find()
           .sort({ updatedAt: -1 })
-          .limit(5)
+          .limit(3) // Reduced from 5 to 3 for performance
           .populate('author', 'firstName lastName')
           .select('title status type updatedAt publishedAt')
+          .hint({ updatedAt: -1, status: 1 }) // Add index hint
           .lean(),
-        // Recent analytics events (content views, etc.)
+        // Recent analytics events - optimized with shorter time window and selective fields
         Analytics.find({
           eventType: { $in: ['content_view', 'page_view'] },
-          timestamp: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) } // Last 7 days
+          timestamp: { $gte: new Date(Date.now() - 24 * 60 * 60 * 1000) } // Last 24 hours instead of 7 days
         })
           .sort({ timestamp: -1 })
-          .limit(3)
-          .select('eventType eventData url timestamp')
+          .limit(2) // Reduced from 3 to 2
+          .select('eventType url timestamp')
+          .hint({ timestamp: -1, eventType: 1 }) // Add index hint
           .lean()
       ]),
       { ttl: 120, skipCache: redisUnavailable }
@@ -165,38 +168,35 @@ export async function GET(request: NextRequest) {
       type: string;
     }> = [];
 
-    // Add content activities
-    recentActivities[0].forEach(content => {
+    // Add content activities - optimized processing
+    recentActivities[0]?.forEach(content => {
       let icon = '📝';
       let message = '';
-      let timeAgo = '';
 
       if (content.status === 'published') {
         if (content.type === 'blog') {
-          message = `Blog post "${content.title}" published`;
+          message = `Blog post "${content.title?.slice(0, 30)}${content.title?.length > 30 ? '...' : ''}" published`;
           icon = '✅';
         } else if (content.type === 'project') {
-          message = `Project "${content.title}" went live`;
+          message = `Project "${content.title?.slice(0, 30)}${content.title?.length > 30 ? '...' : ''}" went live`;
           icon = '🚀';
         }
       } else if (content.status === 'draft') {
         if (content.type === 'blog') {
-          message = `Blog post draft "${content.title}" created/updated`;
+          message = `Blog post draft "${content.title?.slice(0, 30)}${content.title?.length > 30 ? '...' : ''}" updated`;
           icon = '📝';
         } else if (content.type === 'project') {
-          message = `Project "${content.title}" status updated to development`;
+          message = `Project "${content.title?.slice(0, 30)}${content.title?.length > 30 ? '...' : ''}" updated`;
           icon = '🔄';
         }
       }
 
       const timeDiff = Date.now() - new Date(content.updatedAt).getTime();
-      if (timeDiff < 60 * 60 * 1000) {
-        timeAgo = `${Math.floor(timeDiff / (60 * 1000))} minutes ago`;
-      } else if (timeDiff < 24 * 60 * 60 * 1000) {
-        timeAgo = `${Math.floor(timeDiff / (60 * 60 * 1000))} hours ago`;
-      } else {
-        timeAgo = `${Math.floor(timeDiff / (24 * 60 * 60 * 1000))} days ago`;
-      }
+      const timeAgo = timeDiff < 60 * 60 * 1000
+        ? `${Math.floor(timeDiff / (60 * 1000))}m ago`
+        : timeDiff < 24 * 60 * 60 * 1000
+        ? `${Math.floor(timeDiff / (60 * 60 * 1000))}h ago`
+        : `${Math.floor(timeDiff / (24 * 60 * 60 * 1000))}d ago`;
 
       formattedActivities.push({
         icon,
@@ -206,29 +206,21 @@ export async function GET(request: NextRequest) {
       });
     });
 
-    // Add analytics activities (simplified)
-    recentActivities[1].forEach(analytic => {
-      let message = '';
-      let icon = '👁️';
-
-      if (analytic.eventType === 'content_view') {
-        message = `Content viewed: ${analytic.url || 'Unknown page'}`;
-      } else if (analytic.eventType === 'page_view') {
-        message = `Page visited: ${analytic.url || 'Unknown page'}`;
-      }
+    // Add analytics activities - simplified and optimized
+    recentActivities[1]?.forEach(analytic => {
+      const message = analytic.eventType === 'content_view'
+        ? `Content viewed: ${analytic.url?.slice(0, 40)}${analytic.url?.length > 40 ? '...' : ''}`
+        : `Page visited: ${analytic.url?.slice(0, 40)}${analytic.url?.length > 40 ? '...' : ''}`;
 
       const timeDiff = Date.now() - new Date(analytic.timestamp).getTime();
-      let timeAgo = '';
-      if (timeDiff < 60 * 60 * 1000) {
-        timeAgo = `${Math.floor(timeDiff / (60 * 1000))} minutes ago`;
-      } else if (timeDiff < 24 * 60 * 60 * 1000) {
-        timeAgo = `${Math.floor(timeDiff / (60 * 60 * 1000))} hours ago`;
-      } else {
-        timeAgo = `${Math.floor(timeDiff / (24 * 60 * 60 * 1000))} days ago`;
-      }
+      const timeAgo = timeDiff < 60 * 60 * 1000
+        ? `${Math.floor(timeDiff / (60 * 1000))}m ago`
+        : timeDiff < 24 * 60 * 60 * 1000
+        ? `${Math.floor(timeDiff / (60 * 60 * 1000))}h ago`
+        : `${Math.floor(timeDiff / (24 * 60 * 60 * 1000))}d ago`;
 
       formattedActivities.push({
-        icon,
+        icon: '👁️',
         message,
         timeAgo,
         type: 'analytics'
