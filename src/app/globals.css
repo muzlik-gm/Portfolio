@@ -542,6 +542,19 @@ select:focus {
   }
 }
 
+@keyframes logo-scroll-vertical {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
 .logo-loop-animate {
   animation: logo-scroll linear infinite;
+}
+
+.logo-loop-animate-vertical {
+  animation: logo-scroll-vertical linear infinite;
 }
