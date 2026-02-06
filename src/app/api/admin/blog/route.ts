@@ -68,12 +68,10 @@ export async function GET(request: NextRequest) {
       .skip(skip)
       .limit(limit)
       .select('-versions -content') // Exclude heavy fields from list view
-      .hint({ type: 1, status: 1, [sortBy]: sort[sortBy] }) // Add index hint
       .lean(); // Use lean queries for better performance
 
-    // Get total count for pagination - optimized with hint
+    // Get total count for pagination - optimized
     const total = await Content.find(query)
-      .hint({ type: 1, status: 1 })
       .countDocuments();
 
     // Transform data to match expected format - optimized mapping
