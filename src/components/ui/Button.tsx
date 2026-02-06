@@ -64,13 +64,6 @@ export function Button({
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       >
-        {/* Light sweep effect */}
-        <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
-          initial={{ x: "-100%" }}
-          whileHover={{ x: "100%" }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        />
         <span className="relative z-10">{children}</span>
       </motion.a>
     );
@@ -88,13 +81,6 @@ export function Button({
       whileTap={disabled || prefersReducedMotion ? "rest" : { scale: 0.98 }}
       transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] as any }}
     >
-      {/* Light sweep effect */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
-        initial={{ x: "-100%" }}
-        whileHover={disabled ? { x: "-100%" } : { x: "100%" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      />
       <span className="relative z-10">{children}</span>
     </MotionComponent>
   );

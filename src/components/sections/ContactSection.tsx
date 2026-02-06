@@ -221,7 +221,7 @@ export function ContactSection() {
           />
         </div>
         
-        <div className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-primary/5" />
+        <div className="absolute inset-0 bg-accent/5" />
         <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-accent/10 rounded-full blur-3xl" />
         <div className="absolute bottom-1/3 left-1/4 w-56 h-56 bg-primary/10 rounded-full blur-3xl" />
       </ParallaxBackground>
@@ -411,7 +411,7 @@ export function ContactSection() {
             {/* Call to Action */}
             <motion.div
               variants={scrollReveal}
-              className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-2xl p-6 border-[3px] border-[#8b635c]/60 text-center"
+              className="bg-primary/10 rounded-2xl p-6 border-[3px] border-[#8b635c]/60 text-center"
             >
               <Typography variant="body" className="text-foreground/80 mb-4">
                 Prefer a direct approach?

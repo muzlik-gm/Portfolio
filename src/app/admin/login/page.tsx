@@ -74,10 +74,10 @@ export default function AdminLoginPage() {
         animate="visible"
       >
         {/* Login Card */}
-        <div className="bg-background/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border border-accent/10 shadow-2xl">
+        <div className="bg-background/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 border-2 border-accent/20 shadow-2xl">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-gradient-to-br from-accent to-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
               <Lock className="text-background" size={32} />
             </div>
             <Typography variant="heading" className="text-foreground mb-2 text-xl sm:text-2xl">
@@ -99,7 +99,7 @@ export default function AdminLoginPage() {
                 type="email"
                 value={credentials.email}
                 onChange={(e) => handleChange('email', e.target.value)}
-                className="w-full px-4 py-3 sm:py-4 bg-surface/30 border border-accent/20 rounded-xl text-foreground placeholder-foreground/50 focus:outline-none focus:border-accent focus:bg-surface/50 focus:ring-2 focus:ring-accent/20 transition-all duration-300 text-sm sm:text-base"
+                className="w-full px-4 py-3 sm:py-4 bg-surface/30 border-2 border-accent/30 rounded-xl text-foreground placeholder-foreground/50 focus:outline-none focus:border-accent focus:bg-surface/50 focus:ring-2 focus:ring-accent/20 transition-all duration-300 text-sm sm:text-base"
                 placeholder="Enter admin email"
                 required
                 whileFocus={{ 
@@ -118,7 +118,7 @@ export default function AdminLoginPage() {
                 type="password"
                 value={credentials.password}
                 onChange={(e) => handleChange('password', e.target.value)}
-                className="w-full px-4 py-3 sm:py-4 bg-surface/30 border border-accent/20 rounded-xl text-foreground placeholder-foreground/50 focus:outline-none focus:border-accent focus:bg-surface/50 focus:ring-2 focus:ring-accent/20 transition-all duration-300 text-sm sm:text-base"
+                className="w-full px-4 py-3 sm:py-4 bg-surface/30 border-2 border-accent/30 rounded-xl text-foreground placeholder-foreground/50 focus:outline-none focus:border-accent focus:bg-surface/50 focus:ring-2 focus:ring-accent/20 transition-all duration-300 text-sm sm:text-base"
                 placeholder="Enter admin password"
                 required
                 whileFocus={{ 
