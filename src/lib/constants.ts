@@ -44,7 +44,7 @@ export const APP_CONFIG = {
 
   // Contact information (now configurable via environment variables)
   contact: {
-    email: process.env.CONTACT_EMAIL || "hamza@example.com",
+    email: process.env.CONTACT_EMAIL || "muzlikgamer@gmail.com",
     location: process.env.CONTACT_LOCATION || "Pakistan",
     timezone: process.env.CONTACT_TIMEZONE || "PKT",
     availability: process.env.CONTACT_AVAILABILITY || "Available for freelance projects",

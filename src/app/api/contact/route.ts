@@ -39,7 +39,7 @@ async function sendEmail(formData: z.infer<typeof contactSchema>) {
   // In production, integrate with your email service (SendGrid, Resend, etc.)
   // For now, we'll log the message and simulate sending
   console.log('📧 Contact form submission:', {
-    to: process.env.CONTACT_EMAIL || 'hamza@example.com',
+    to: process.env.CONTACT_EMAIL || 'muzlikgamer@gmail.com',
     subject: `[Portfolio Contact] ${formData.subject}`,
     from: formData.email,
     name: formData.name,
@@ -55,7 +55,7 @@ async function sendEmail(formData: z.infer<typeof contactSchema>) {
   /*
   const resend = new Resend(process.env.RESEND_API_KEY);
   await resend.emails.send({
-    from: 'Portfolio Contact <contact@yourdomain.com>',
+    from: 'Portfolio Contact <muzlikgamer@gmail.com>',
     to: process.env.CONTACT_EMAIL,
     subject: `[Portfolio Contact] ${formData.subject}`,
     html: `

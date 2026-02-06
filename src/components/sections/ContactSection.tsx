@@ -149,7 +149,7 @@ export function ContactSection() {
   const socialLinks = [
     {
       name: "Email",
-      href: "mailto:hamza@example.com",
+      href: "mailto:muzlikgamer@gmail.com",
       icon: "email",
       description: "Drop me a line"
     },
@@ -184,19 +184,19 @@ export function ContactSection() {
       title: "Project Collaboration",
       description: "Have an exciting project idea? Let's build something amazing together.",
       action: "Discuss Project",
-      href: "mailto:hamza@example.com?subject=Project Collaboration"
+      href: "mailto:muzlikgamer@gmail.com?subject=Project Collaboration"
     },
     {
       title: "Mentorship & Learning",
       description: "Questions about development? I'm happy to share knowledge and learn together.",
       action: "Ask Questions",
-      href: "mailto:hamza@example.com?subject=Mentorship"
+      href: "mailto:muzlikgamer@gmail.com?subject=Mentorship"
     },
     {
       title: "Just Say Hello",
       description: "Want to connect with a fellow developer? I'd love to hear from you!",
       action: "Say Hi",
-      href: "mailto:hamza@example.com?subject=Hello"
+      href: "mailto:muzlikgamer@gmail.com?subject=Hello"
     }
   ];
 
@@ -417,7 +417,7 @@ export function ContactSection() {
                 Prefer a direct approach?
               </Typography>
               <Button 
-                href="mailto:hamza@example.com" 
+                href="mailto:muzlikgamer@gmail.com"
                 size="lg"
                 className="min-w-[180px]"
               >

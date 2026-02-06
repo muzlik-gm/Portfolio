@@ -657,7 +657,7 @@ export default function AdminSettingsPage() {
                             className={`w-full px-3 py-2 border rounded-lg bg-background/50 text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 ${
                               errors.contact_email ? 'border-red-300 focus:ring-red-500' : 'border-accent/20 focus:ring-accent/50'
                             }`}
-                            placeholder="your@email.com"
+                            placeholder="muzlikgamer@gmail.com"
                             aria-label="Contact email"
                           />
                           {errors.contact_email && (
