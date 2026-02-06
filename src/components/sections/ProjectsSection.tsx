@@ -178,7 +178,7 @@ function ProjectCard({
             className="w-full h-full"
           />
           
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+          <div className="absolute inset-0 bg-background/40" />
           
           {/* Badges Container */}
           <div className="absolute top-4 left-4 right-4 flex justify-between items-start">
@@ -201,12 +201,9 @@ function ProjectCard({
             )}
           </div>
 
-          {/* Light Sweep Effect */}
+          {/* Hover Overlay */}
           <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12"
-            initial={{ x: "-100%" }}
-            whileHover={{ x: "100%" }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"
           />
         </div>
 

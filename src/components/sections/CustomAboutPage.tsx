@@ -129,7 +129,7 @@ export function CustomAboutPage() {
       {/* Background Effects */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <ParallaxBackground speed="slow">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+          <div className="absolute inset-0 bg-primary/5" />
           <MorphingShapes />
         </ParallaxBackground>
       </div>
@@ -258,7 +258,7 @@ export function CustomAboutPage() {
           {/* Vertical Timeline */}
           <div className="max-w-4xl mx-auto relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-accent/20"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-accent/40 shadow-sm"></div>
 
             {timeline.map((item, index) => (
               <motion.div
@@ -271,14 +271,14 @@ export function CustomAboutPage() {
               >
                 {/* Timeline node */}
                 <div className="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-accent border-4 border-background rounded-full flex items-center justify-center shadow-strong relative z-10">
-                  <Typography variant="subheading" className="font-bold text-white">
+                  <Typography variant="subheading" className="font-bold text-[#fafaf9]">
                     {item.year.slice(-2)}
                   </Typography>
                 </div>
 
                 {/* Content card */}
                 <div className={`flex-1 max-w-md ${index % 2 === 0 ? 'ml-8' : 'mr-8'}`}>
-                  <Card className="p-6 border-accent/20 hover:border-accent/40 shadow-soft hover:shadow-medium transition-all">
+                  <Card className="p-6 border-2 border-accent/30 hover:border-accent/50 shadow-soft hover:shadow-medium transition-all">
                     <Typography variant="subheading" className="mb-2 text-foreground">
                       {item.title}
                     </Typography>
@@ -331,10 +331,10 @@ export function CustomAboutPage() {
                     variants={scrollReveal}
                     transition={{ delay: index * 0.1 }}
                     onClick={() => setActiveSkillCategory(category.id)}
-                    className={`flex items-center gap-3 px-6 py-3 rounded-xl font-medium transition-all ${
+                    className={`flex items-center gap-3 px-6 py-3 rounded-xl font-bold transition-all ${
                       isActive
-                        ? 'bg-accent text-white shadow-lg'
-                        : 'text-foreground/70 hover:text-foreground hover:bg-surface/50'
+                        ? 'bg-accent text-[#fafaf9] shadow-lg border-2 border-accent'
+                        : 'text-foreground/70 hover:text-accent hover:bg-accent/5'
                     }`}
                   >
                     <Icon className="w-5 h-5" />

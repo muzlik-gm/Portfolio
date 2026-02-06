@@ -183,35 +183,35 @@ export default function AdminDashboardPage() {
       title: "Total Blog Posts",
       value: dashboardData.contentStats.totalPosts,
       subtitle: `${dashboardData.contentStats.publishedPosts} published, ${dashboardData.contentStats.draftPosts} drafts`,
-      color: "from-accent to-rose-taupe/80",
+      color: "bg-rose-taupe",
       icon: "blog"
     },
     {
       title: "Total Projects",
       value: dashboardData.contentStats.totalProjects,
       subtitle: `${dashboardData.contentStats.liveProjects} live, ${dashboardData.contentStats.devProjects} in development`,
-      color: "from-neutral to-walnut/80",
+      color: "bg-walnut",
       icon: "projects"
     },
     {
       title: "Published Content",
       value: dashboardData.contentStats.publishedPosts,
       subtitle: "Live blog posts",
-      color: "from-primary to-accent",
+      color: "bg-[#B68D40]",
       icon: "published"
     },
     {
       title: "Active Projects",
       value: dashboardData.contentStats.liveProjects + dashboardData.contentStats.devProjects,
       subtitle: "Live + Development",
-      color: "from-secondary to-neutral",
+      color: "bg-[#7C9086]",
       icon: "live"
     },
     {
       title: "Total Users",
       value: dashboardData.totalUsers,
       subtitle: "Active users",
-      color: "from-accent to-neutral",
+      color: "bg-rose-taupe",
       icon: "users"
     }
   ];
@@ -309,27 +309,28 @@ export default function AdminDashboardPage() {
                 Overview
               </Typography>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-6 items-stretch">
                 {statCards.map((stat, index) => (
                   <motion.div
                     key={stat.title}
                     variants={scrollReveal}
                     transition={{ delay: index * 0.1 }}
+                    className="h-full"
                   >
-                    <Card className="p-4 sm:p-6 bg-background border-accent/30 hover:border-accent/50 transition-all duration-300 shadow-sm hover:shadow-md">
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-2">
-                          <Typography variant="body" className="text-foreground/70 text-sm font-medium">
+                    <Card className="h-full p-4 sm:p-6 bg-background border-accent/40 hover:border-accent/60 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="space-y-2 flex-1">
+                          <Typography variant="body" className="text-foreground/80 text-sm font-semibold">
                             {stat.title}
                           </Typography>
                           <Typography variant="heading" className="text-2xl sm:text-3xl font-bold text-foreground">
                             {stat.value}
                           </Typography>
-                          <Typography variant="body" className="text-foreground/60 text-xs">
+                          <Typography variant="body" className="text-foreground/60 text-xs leading-relaxed">
                             {stat.subtitle}
                           </Typography>
                         </div>
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center shadow-inner`}>
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl ${stat.color} flex items-center justify-center shadow-sm flex-shrink-0`}>
                           <Icon name={stat.icon} size="lg" className="text-white" />
                         </div>
                       </div>

@@ -24,14 +24,14 @@ export function HeroSection() {
     >
       {/* Simplified Background - Better performance */}
       <div 
-        className="absolute inset-0 bg-gradient-to-br from-background via-surface/30 to-background"
+        className="absolute inset-0 bg-surface/20"
         style={{ zIndex: 1 }}
       />
 
-      {/* Subtle gradient overlays */}
+      {/* Subtle overlays */}
       <div className="absolute inset-0 z-[2] pointer-events-none">
-        <div className="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-background/90 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background/90 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-32 bg-background/50" />
+        <div className="absolute bottom-0 left-0 right-0 h-40 bg-background/50" />
       </div>
 
       {/* Simplified UI Elements - No heavy animations */}
@@ -90,11 +90,11 @@ export function HeroSection() {
         </div>
 
         {/* Tech Icons - Static */}
-        <div className="absolute top-[35%] right-[28%] bg-accent/10 backdrop-blur-sm border border-accent/30 rounded-lg p-2 opacity-60">
+        <div className="absolute top-[35%] right-[28%] bg-accent/20 backdrop-blur-sm border border-accent/40 rounded-lg p-2 opacity-70">
           <FileCode2 className="w-5 h-5 text-accent" />
         </div>
 
-        <div className="absolute bottom-[35%] right-[20%] bg-primary/10 backdrop-blur-sm border border-primary/30 rounded-lg p-2 opacity-60">
+        <div className="absolute bottom-[35%] right-[20%] bg-primary/20 backdrop-blur-sm border border-primary/40 rounded-lg p-2 opacity-70">
           <Server className="w-5 h-5 text-primary" />
         </div>
 
