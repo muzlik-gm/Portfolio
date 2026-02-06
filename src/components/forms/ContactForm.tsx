@@ -144,7 +144,7 @@ export function ContactForm() {
           value={formData.email}
           onChange={(value) => handleChange('email', value)}
           error={errors.email}
-          placeholder="your.email@example.com"
+          placeholder="muzlikgamer@gmail.com"
           required
         />
       </div>
