@@ -183,35 +183,35 @@ export default function AdminDashboardPage() {
       title: "Total Blog Posts",
       value: dashboardData.contentStats.totalPosts,
       subtitle: `${dashboardData.contentStats.publishedPosts} published, ${dashboardData.contentStats.draftPosts} drafts`,
-      color: "from-primary to-secondary",
+      color: "from-accent to-rose-taupe/80",
       icon: "blog"
     },
     {
       title: "Total Projects",
       value: dashboardData.contentStats.totalProjects,
       subtitle: `${dashboardData.contentStats.liveProjects} live, ${dashboardData.contentStats.devProjects} in development`,
-      color: "from-accent to-neutral",
+      color: "from-neutral to-walnut/80",
       icon: "projects"
     },
     {
       title: "Published Content",
       value: dashboardData.contentStats.publishedPosts,
       subtitle: "Live blog posts",
-      color: "from-secondary to-accent",
+      color: "from-primary to-accent",
       icon: "published"
     },
     {
       title: "Active Projects",
       value: dashboardData.contentStats.liveProjects + dashboardData.contentStats.devProjects,
       subtitle: "Live + Development",
-      color: "from-neutral to-primary",
+      color: "from-secondary to-neutral",
       icon: "live"
     },
     {
       title: "Total Users",
       value: dashboardData.totalUsers,
       subtitle: "Active users",
-      color: "from-accent to-primary",
+      color: "from-accent to-neutral",
       icon: "users"
     }
   ];
@@ -316,10 +316,10 @@ export default function AdminDashboardPage() {
                     variants={scrollReveal}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <Card className="p-4 sm:p-6 bg-background/50 border-accent/20 hover:border-accent/30 transition-colors">
+                    <Card className="p-4 sm:p-6 bg-background border-accent/30 hover:border-accent/50 transition-all duration-300 shadow-sm hover:shadow-md">
                       <div className="flex items-start justify-between">
                         <div className="space-y-2">
-                          <Typography variant="body" className="text-foreground/70 text-sm">
+                          <Typography variant="body" className="text-foreground/70 text-sm font-medium">
                             {stat.title}
                           </Typography>
                           <Typography variant="heading" className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -329,8 +329,8 @@ export default function AdminDashboardPage() {
                             {stat.subtitle}
                           </Typography>
                         </div>
-                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-r ${stat.color} flex items-center justify-center`}>
-                          <Icon name={stat.icon} size="lg" className="text-background" />
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br ${stat.color} flex items-center justify-center shadow-inner`}>
+                          <Icon name={stat.icon} size="lg" className="text-white" />
                         </div>
                       </div>
                     </Card>
@@ -352,7 +352,7 @@ export default function AdminDashboardPage() {
                     variants={scrollReveal}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <Card className="p-6 bg-background/50 border-accent/20 hover:border-accent/30 transition-all duration-300 group cursor-pointer">
+                    <Card className="p-6 bg-background border-accent/30 hover:border-accent/50 transition-all duration-300 group cursor-pointer shadow-sm hover:shadow-md">
                       <div className="flex items-start gap-4">
                         <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center group-hover:bg-accent/20 transition-colors">
                           <Icon name={action.icon} size="lg" />
@@ -387,7 +387,7 @@ export default function AdminDashboardPage() {
                 Recent Activity
               </Typography>
 
-              <Card className="p-6 bg-background/50 border-accent/20">
+              <Card className="p-6 bg-background border-accent/30 shadow-sm">
                 <div className="space-y-4">
                   {dashboardData.recentActivities.length > 0 ? (
                     dashboardData.recentActivities.map((activity, index) => (
