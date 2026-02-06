@@ -219,7 +219,7 @@ This project is open source and available under the MIT License. Feel free to us
 
 ## 💬 Let's Connect
 
-- **Portfolio:** [Live Site](https://your-domain.vercel.app)
+- **Portfolio:** [Live Site](https://muzlik.vercel.app)
 - **GitHub:** [@muzlik-gm](https://github.com/muzlik-gm)
 - **Email:** muzlikgamer@gmail.com
 
