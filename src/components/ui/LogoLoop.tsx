@@ -46,9 +46,8 @@ export default function LogoLoop({
       aria-label={ariaLabel}
     >
       <div
-        className={`flex ${isHorizontal ? 'flex-row' : 'flex-col'} logo-loop-animate`}
+        className={`flex ${isHorizontal ? 'flex-row' : 'flex-col'} ${isHorizontal ? 'logo-loop-animate' : 'logo-loop-animate-vertical'}`}
         style={{
-          gap: `${gap}px`,
           animationDuration: `${speed}s`,
           animationDirection: direction === 'right' || direction === 'down' ? 'reverse' : 'normal',
           willChange: 'transform',
@@ -60,7 +59,12 @@ export default function LogoLoop({
             className={`flex-shrink-0 flex items-center justify-center ${
               scaleOnHover ? 'hover:scale-110 transition-transform duration-200' : ''
             }`}
-            style={{ height: `${logoHeight}px`, width: isHorizontal ? 'auto' : '100%' }}
+            style={{
+              height: `${logoHeight}px`,
+              width: isHorizontal ? 'auto' : '100%',
+              paddingRight: isHorizontal ? `${gap}px` : 0,
+              paddingBottom: isHorizontal ? 0 : `${gap}px`
+            }}
           >
             {logo.href ? (
               <a
