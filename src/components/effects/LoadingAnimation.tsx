@@ -67,27 +67,7 @@ export function LoadingAnimation() {
               </motion.div>
             </div>
 
-            {/* Floating Elements - Reduced for performance */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              {Array.from({ length: 4 }).map((_, i) => ( // Reduced from 6 to 4
-                <motion.div
-                  key={i}
-                  className="absolute w-2 h-2 bg-accent/30 rounded-full"
-                  style={{
-                    left: `${25 + i * 20}%`, // Spread further apart
-                    top: `${35 + (i % 2) * 30}%`,
-                  }}
-                  animate={{
-                    y: [0, -15, 0], // Reduced movement
-                    opacity: [0.3, 0.6, 0.3], // Reduced opacity range
-                  }}
-                  transition={{
-                    duration: 3 + i * 0.7, // Increased duration for less frequent updates
-                    repeat: Infinity,
-                    delay: i * 0.3, // Increased delay
-                    ease: "easeInOut",
-                  }}
-                />
+            {/* Floating Elements - Removed for better performance */}
               ))}
             </div>
           </div>
