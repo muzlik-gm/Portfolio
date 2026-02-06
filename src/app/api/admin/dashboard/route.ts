@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
 
     // Check Redis connection status for graceful fallback
     const cacheStats = await cache.getStats();
-    const redisUnavailable = !cacheStats.connected;
+    const redisUnavailable = !cacheStats.available;
     console.log(`[DASHBOARD API] Redis availability: ${!redisUnavailable}`);
 
     // Cache key for dashboard data
@@ -134,7 +134,6 @@ export async function GET(request: NextRequest) {
           .limit(3) // Reduced from 5 to 3 for performance
           .populate('author', 'firstName lastName')
           .select('title status type updatedAt publishedAt')
-          .hint({ updatedAt: -1, status: 1 }) // Add index hint
           .lean(),
         // Recent analytics events - optimized with shorter time window and selective fields
         Analytics.find({
@@ -144,7 +143,6 @@ export async function GET(request: NextRequest) {
           .sort({ timestamp: -1 })
           .limit(2) // Reduced from 3 to 2
           .select('eventType url timestamp')
-          .hint({ timestamp: -1, eventType: 1 }) // Add index hint
           .lean()
       ]),
       { ttl: 120, skipCache: redisUnavailable }
@@ -229,11 +227,11 @@ export async function GET(request: NextRequest) {
 
     // Sort activities by time (most recent first) and limit to 5
     formattedActivities.sort((a, b) => {
-      const aTime = a.timeAgo.includes('minutes') ? parseInt(a.timeAgo) * 60 * 1000 :
-                   a.timeAgo.includes('hours') ? parseInt(a.timeAgo) * 60 * 60 * 1000 :
+      const aTime = a.timeAgo.includes('m ago') ? parseInt(a.timeAgo) * 60 * 1000 :
+                   a.timeAgo.includes('h ago') ? parseInt(a.timeAgo) * 60 * 60 * 1000 :
                    parseInt(a.timeAgo) * 24 * 60 * 60 * 1000;
-      const bTime = b.timeAgo.includes('minutes') ? parseInt(b.timeAgo) * 60 * 1000 :
-                   b.timeAgo.includes('hours') ? parseInt(b.timeAgo) * 60 * 60 * 1000 :
+      const bTime = b.timeAgo.includes('m ago') ? parseInt(b.timeAgo) * 60 * 1000 :
+                   b.timeAgo.includes('h ago') ? parseInt(b.timeAgo) * 60 * 60 * 1000 :
                    parseInt(b.timeAgo) * 24 * 60 * 60 * 1000;
       return aTime - bTime;
     });
