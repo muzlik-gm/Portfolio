@@ -31,14 +31,14 @@ export function LoadingAnimation() {
           className="fixed inset-0 z-50 bg-background flex items-center justify-center"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }} // Simplified transition
+          transition={{ duration: 0.5, ease: "easeOut" }}
         >
           <div className="text-center space-y-8">
-            {/* Logo Animation - Optimized */}
+            {/* Logo Animation */}
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.4, ease: "easeOut" }} // Faster transition
+              transition={{ duration: 0.4, ease: "easeOut" }}
             >
               <Typography variant="hero" className="text-accent">
                 H
@@ -65,10 +65,6 @@ export function LoadingAnimation() {
                   Loading experience...
                 </Typography>
               </motion.div>
-            </div>
-
-            {/* Floating Elements - Removed for better performance */}
-              ))}
             </div>
           </div>
         </motion.div>
