@@ -10,6 +10,16 @@ import { useRouter } from "next/navigation";
 export default function AdminAnalyticsPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [analyticsData, setAnalyticsData] = useState({
+    metrics: [
+      { label: "Page Views", value: "0", change: "0%", color: "text-gray-600" },
+      { label: "Unique Visitors", value: "0", change: "0%", color: "text-gray-600" },
+      { label: "Blog Views", value: "0", change: "0%", color: "text-gray-600" },
+      { label: "Project Views", value: "0", change: "0%", color: "text-gray-600" },
+    ],
+    isLoading: true,
+    error: null as string | null
+  });
   const router = useRouter();
 
   useEffect(() => {
@@ -81,17 +91,6 @@ export default function AdminAnalyticsPage() {
   if (!isAuthenticated) {
     return null;
   }
-
-  const [analyticsData, setAnalyticsData] = useState({
-    metrics: [
-      { label: "Page Views", value: "0", change: "0%", color: "text-gray-600" },
-      { label: "Unique Visitors", value: "0", change: "0%", color: "text-gray-600" },
-      { label: "Blog Views", value: "0", change: "0%", color: "text-gray-600" },
-      { label: "Project Views", value: "0", change: "0%", color: "text-gray-600" },
-    ],
-    isLoading: true,
-    error: null as string | null
-  });
 
   const fetchAnalytics = async () => {
     try {
