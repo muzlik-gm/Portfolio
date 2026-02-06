@@ -231,28 +231,28 @@ export function AboutSection() {
               Journey Timeline
             </Typography>
             
-            <div className="relative">
+            <div className="relative px-4 md:px-0">
               {/* Timeline Line - Hide on mobile, show on larger screens */}
-              <div className="hidden md:block absolute left-6 top-0 bottom-0 w-1 bg-accent" />
+              <div className="hidden md:block absolute left-6 top-0 bottom-0 w-1 bg-accent/20" />
 
               {/* Timeline Items */}
-              <div className="space-y-6 md:space-y-8">
+              <div className="space-y-8 md:space-y-12">
                 {timeline.map((item, index) => (
                   <motion.div
                     key={`${item.year}-${index}`}
                     variants={scrollReveal}
                     transition={{ delay: index * 0.2 }}
-                    className="relative flex flex-col md:flex-row items-start gap-4 md:gap-6"
+                    className="relative flex flex-col md:flex-row items-start gap-6 md:gap-8"
                   >
                     {/* Timeline Dot - Adjust positioning for mobile */}
-                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-accent">
-                      <span className="text-foreground font-bold text-sm">
+                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-accent shadow-sm">
+                      <span className="text-accent font-bold text-sm">
                         {item.year.slice(-2)}
                       </span>
                     </div>
 
                     {/* Timeline Content - Full width on mobile, flex-1 on larger screens */}
-                    <div className="w-full md:flex-1 bg-surface/20 backdrop-blur-sm rounded-xl p-4 md:p-6 border-2 border-accent/50 hover:border-accent/80 transition-colors">
+                    <div className="w-full md:flex-1 bg-background/60 backdrop-blur-md rounded-2xl p-6 md:p-8 border-2 border-accent/20 hover:border-accent/40 transition-all duration-300 shadow-soft hover:shadow-medium group">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
                         <Typography variant="body" className="font-semibold text-foreground">
                           {item.title}

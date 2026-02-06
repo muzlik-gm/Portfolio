@@ -121,7 +121,7 @@ export function CustomAboutPage() {
     };
 
     const IconComponent = iconMap[techName];
-    return IconComponent ? <IconComponent className="w-6 h-6 text-primary" /> : <Code2 className="w-6 h-6 text-primary" />;
+    return IconComponent ? <IconComponent className="w-6 h-6 text-accent" /> : <Code2 className="w-6 h-6 text-accent" />;
   };
 
   return (
@@ -219,15 +219,15 @@ export function CustomAboutPage() {
 
               {/* Floating skill badges */}
               <motion.div
-                className="absolute -top-4 -left-4 bg-primary/10 backdrop-blur-sm rounded-full p-3 border border-primary/30"
+                className="absolute -top-4 -left-4 bg-accent/10 backdrop-blur-sm rounded-full p-3 border border-accent/30 shadow-sm"
                 animate={{ y: [-5, 5, -5] }}
                 transition={{ duration: 3, repeat: Infinity }}
               >
-                <Code2 className="w-6 h-6 text-primary" />
+                <Code2 className="w-6 h-6 text-accent" />
               </motion.div>
 
               <motion.div
-                className="absolute -bottom-4 -right-4 bg-accent/10 backdrop-blur-sm rounded-full p-3 border border-accent/30"
+                className="absolute -bottom-4 -right-4 bg-accent/10 backdrop-blur-sm rounded-full p-3 border border-accent/30 shadow-sm"
                 animate={{ y: [5, -5, 5] }}
                 transition={{ duration: 4, repeat: Infinity }}
               >
@@ -258,7 +258,7 @@ export function CustomAboutPage() {
           {/* Vertical Timeline */}
           <div className="max-w-4xl mx-auto relative">
             {/* Timeline line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 w-0.5 h-full bg-primary"></div>
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-accent/20"></div>
 
             {timeline.map((item, index) => (
               <motion.div
@@ -267,10 +267,10 @@ export function CustomAboutPage() {
                 initial="hidden"
                 animate={timelineVisible ? "visible" : "hidden"}
                 transition={{ delay: index * 0.2 }}
-                className={`flex items-center mb-12 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
+                className={`flex items-center mb-16 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
               >
                 {/* Timeline node */}
-                <div className="flex-shrink-0 w-20 h-20 bg-primary border-4 border-background rounded-full flex items-center justify-center shadow-lg relative z-10">
+                <div className="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-accent border-4 border-background rounded-full flex items-center justify-center shadow-strong relative z-10">
                   <Typography variant="subheading" className="font-bold text-white">
                     {item.year.slice(-2)}
                   </Typography>
@@ -278,7 +278,7 @@ export function CustomAboutPage() {
 
                 {/* Content card */}
                 <div className={`flex-1 max-w-md ${index % 2 === 0 ? 'ml-8' : 'mr-8'}`}>
-                  <Card className="p-6 hover:shadow-medium transition-shadow">
+                  <Card className="p-6 border-accent/20 hover:border-accent/40 shadow-soft hover:shadow-medium transition-all">
                     <Typography variant="subheading" className="mb-2 text-foreground">
                       {item.title}
                     </Typography>
@@ -333,7 +333,7 @@ export function CustomAboutPage() {
                     onClick={() => setActiveSkillCategory(category.id)}
                     className={`flex items-center gap-3 px-6 py-3 rounded-xl font-medium transition-all ${
                       isActive
-                        ? 'bg-primary text-white shadow-lg'
+                        ? 'bg-accent text-white shadow-lg'
                         : 'text-foreground/70 hover:text-foreground hover:bg-surface/50'
                     }`}
                   >
@@ -372,7 +372,7 @@ export function CustomAboutPage() {
                         <div
                           key={i}
                           className={`w-2 h-2 rounded-full mr-1 ${
-                            i < skill.proficiency ? 'bg-primary' : 'bg-accent/20'
+                            i < skill.proficiency ? 'bg-accent' : 'bg-accent/20'
                           }`}
                         />
                       ))}
