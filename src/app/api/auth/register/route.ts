@@ -5,6 +5,7 @@ import { UserValidationSchema } from "@/lib/models/User";
 import { validateData, sanitizeString } from "@/lib/validation";
 import { safeDbOperation } from "@/lib/database";
 import { ConflictError, createErrorResponse } from "@/lib/errors";
+import { sendWelcomeEmail } from "@/lib/email";
 
 interface RegisterRequest {
   email: string;
@@ -60,6 +61,15 @@ export async function POST(request: NextRequest) {
 
     // Return user data without password
     const { password: _, ...userResponse } = newUser.toObject();
+
+    // Send welcome email (non-blocking)
+    sendWelcomeEmail(
+      newUser.email,
+      newUser.firstName
+    ).catch(error => {
+      console.error('[REGISTER API] Failed to send welcome email:', error);
+      // Don't fail registration if email fails
+    });
 
     return NextResponse.json({
       success: true,

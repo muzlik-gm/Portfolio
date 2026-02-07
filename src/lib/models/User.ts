@@ -12,6 +12,10 @@ export interface IUser extends Document {
   updatedAt: Date;
   lastLogin?: Date;
   isActive: boolean;
+  resetPasswordToken?: string;
+  resetPasswordExpires?: Date;
+  failedLoginAttempts?: number;
+  lockUntil?: Date;
 }
 
 // Zod schema for User validation
@@ -71,6 +75,19 @@ const UserSchema: Schema = new Schema({
   isActive: {
     type: Boolean,
     default: true,
+  },
+  resetPasswordToken: {
+    type: String,
+  },
+  resetPasswordExpires: {
+    type: Date,
+  },
+  failedLoginAttempts: {
+    type: Number,
+    default: 0,
+  },
+  lockUntil: {
+    type: Date,
   },
 });
 

@@ -31,6 +31,8 @@ This is my personal portfolio website built with modern web technologies. It's d
 - **Smooth Animations** - Carefully optimized for performance without sacrificing beauty
 - **SEO Optimized** - Structured data, sitemaps, and meta tags for better discoverability
 - **Accessibility First** - WCAG compliant with reduced motion support
+- **Email System** - Complete password reset and notification system with anti-spam measures
+- **Secure Authentication** - JWT-based auth with password reset, account locking, and email notifications
 
 ## ⚡ Performance Optimizations
 
@@ -154,6 +156,15 @@ JWT_SECRET=your-super-secret-jwt-key
 ADMIN_USERNAME=your-username
 ADMIN_PASSWORD=your-secure-password
 
+# Email Configuration (for password reset and notifications)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-app-password
+SMTP_FROM_NAME=Your App Name
+SMTP_FROM_EMAIL=your-email@gmail.com
+
 # Redis (optional, for caching)
 REDIS_URL=your-redis-url
 
@@ -161,6 +172,40 @@ REDIS_URL=your-redis-url
 NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=another-secret-key
 ```
+
+## 📧 Email System
+
+The portfolio includes a complete email system for password reset and notifications:
+
+### Features
+- **Password Reset Flow** - Secure token-based password reset with 1-hour expiration
+- **Email Templates** - Professional HTML emails with plain text alternatives
+- **Anti-Spam Measures** - Proper headers, SPF/DKIM/DMARC support
+- **Multiple Email Types** - Password reset, welcome, password changed, account locked, login notifications
+
+### Quick Setup
+
+1. **Choose an email provider** (Gmail, SendGrid, AWS SES, Mailgun)
+2. **Configure environment variables** in `.env.local`
+3. **Test your configuration**:
+   ```bash
+   npx tsx scripts/test-email.ts your-email@example.com
+   ```
+
+### Documentation
+- **Setup Guide**: See [EMAIL_SETUP.md](./EMAIL_SETUP.md) for detailed configuration
+- **Implementation Details**: See [PASSWORD_RESET_IMPLEMENTATION.md](./PASSWORD_RESET_IMPLEMENTATION.md)
+
+### API Endpoints
+- `POST /api/auth/forgot-password` - Request password reset
+- `POST /api/auth/reset-password` - Reset password with token
+- `GET /api/admin/test-email` - Check email configuration
+- `POST /api/admin/test-email` - Send test email
+
+### Frontend Pages
+- `/admin/forgot-password` - Request password reset
+- `/admin/reset-password?token=xxx` - Reset password form
+- `/admin/login` - Login with "Forgot Password?" link
 
 ## 🧪 Testing
 

@@ -161,6 +161,19 @@ export default function AdminLoginPage() {
                 )}
               </button>
             </motion.div>
+
+            {/* Forgot Password Link */}
+            <div className="text-center">
+              <motion.button
+                type="button"
+                onClick={() => router.push("/admin/forgot-password")}
+                className="text-accent hover:text-accent/80 transition-colors text-sm font-medium"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+              >
+                Forgot Password?
+              </motion.button>
+            </div>
           </form>
 
           {/* Footer */}
