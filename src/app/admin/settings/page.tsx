@@ -854,26 +854,7 @@ export default function AdminSettingsPage() {
               </div>
             </motion.div>
 
-            {/* Development Notice */}
-            <motion.div variants={scrollReveal}>
-              <Card className="p-8 bg-background/50 border-accent/20 text-center">
-                <div className="space-y-4">
-                  <div className="text-3xl mb-2">🚧</div>
-                  <Typography variant="subheading" className="text-foreground">
-                    Settings Management In Development
-                  </Typography>
-                  <Typography variant="body" className="text-foreground/70 max-w-md mx-auto">
-                    Full CRUD operations for settings management are being developed.
-                    Currently displaying existing settings from the database.
-                  </Typography>
-                  <div className="pt-4">
-                    <Typography variant="body" className="text-foreground/60 text-sm">
-                      API endpoints are ready for settings management
-                    </Typography>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
+
           </motion.div>
         </div>
       </div>

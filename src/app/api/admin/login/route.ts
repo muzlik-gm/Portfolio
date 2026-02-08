@@ -5,6 +5,7 @@ import { emailSchema } from "@/lib/validation";
 import { validateData } from "@/lib/validation";
 import { safeDbOperation } from "@/lib/database";
 import { AuthenticationError, createErrorResponse } from "@/lib/errors";
+import { logSecurityEvent, shouldLockAccount } from "@/lib/security";
 import { z } from "zod";
 
 interface LoginRequest {
@@ -27,6 +28,20 @@ export async function POST(request: NextRequest) {
       );
       console.log('[LOGIN API] Data validated for email:', validatedData.email);
 
+      // Check if account should be locked due to failed attempts
+      const accountShouldBeLocked = await shouldLockAccount(validatedData.email);
+      if (accountShouldBeLocked) {
+        console.log('[LOGIN API] Account locked due to failed attempts');
+        await logSecurityEvent({
+          email: validatedData.email,
+          eventType: 'account_locked',
+          success: false,
+          details: 'Account locked due to multiple failed login attempts',
+          request,
+        });
+        throw new AuthenticationError('Account temporarily locked due to multiple failed login attempts. Please try again later or reset your password.');
+      }
+
       // Connect to database
       await dbConnect();
       console.log('[LOGIN API] Database connected');
@@ -40,6 +55,14 @@ export async function POST(request: NextRequest) {
 
       if (!user || !user.isActive) {
         console.log('[LOGIN API] User not found or inactive');
+        // Log failed login attempt
+        await logSecurityEvent({
+          email: validatedData.email,
+          eventType: 'failed_login',
+          success: false,
+          details: 'Invalid email or user inactive',
+          request,
+        });
         throw new AuthenticationError('Invalid email or password');
       }
 
@@ -50,6 +73,15 @@ export async function POST(request: NextRequest) {
 
       if (!isPasswordValid) {
         console.log('[LOGIN API] Password verification failed');
+        // Log failed login attempt
+        await logSecurityEvent({
+          userId: user._id.toString(),
+          email: user.email,
+          eventType: 'failed_login',
+          success: false,
+          details: 'Invalid password',
+          request,
+        });
         throw new AuthenticationError('Invalid email or password');
       }
 
@@ -66,6 +98,16 @@ export async function POST(request: NextRequest) {
      console.log('[LOGIN API] Converting user document to plain object');
      const userObject = user.toObject ? user.toObject() : user;
      console.log('[LOGIN API] User object type after conversion:', typeof userObject, 'has _id:', !!userObject._id);
+
+     // Log successful login
+     await logSecurityEvent({
+       userId: userObject._id.toString(),
+       email: userObject.email,
+       eventType: 'login',
+       success: true,
+       details: 'Successful login',
+       request,
+     });
 
      // Generate JWT token
      console.log('[LOGIN API] Generating JWT token');

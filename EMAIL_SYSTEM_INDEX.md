@@ -1,6 +1,15 @@
 # Email System Documentation Index
 
-Welcome! This is your complete guide to the email system implementation.
+Welcome! This is your complete guide to the **private admin panel email system** implementation.
+
+## ⚠️ Important: Private Admin Architecture
+
+This portfolio uses a **private admin panel** where administrative functions are intentionally hidden from public view. The password reset system requires a secret key for access.
+
+**Quick Links**:
+- 🔒 [PRIVATE_ADMIN_SUMMARY.md](./PRIVATE_ADMIN_SUMMARY.md) - **START HERE for private admin info**
+- 🛠️ [ADMIN_SETUP_GUIDE.md](./ADMIN_SETUP_GUIDE.md) - Setup guide for admin panel
+- 🏗️ [PRIVATE_ADMIN_ARCHITECTURE.md](./PRIVATE_ADMIN_ARCHITECTURE.md) - Architecture details
 
 ## 🚀 Getting Started
 

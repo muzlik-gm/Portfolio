@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Typography, Button } from "@/components/ui";
 import { scrollReveal } from "@/lib/animations";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Lock } from "lucide-react";
 
 export default function AdminLoginPage() {
@@ -162,24 +163,15 @@ export default function AdminLoginPage() {
               </button>
             </motion.div>
 
-            {/* Forgot Password Link */}
-            <div className="text-center">
-              <motion.button
-                type="button"
-                onClick={() => router.push("/admin/forgot-password")}
-                className="text-accent hover:text-accent/80 transition-colors text-sm font-medium"
-                whileHover={{ scale: 1.05 }}
-                transition={{ duration: 0.2 }}
-              >
-                Forgot Password?
-              </motion.button>
-            </div>
           </form>
 
           {/* Footer */}
           <div className="mt-6 sm:mt-8 text-center">
             <Typography variant="body" className="text-foreground/60 text-xs sm:text-sm">
-              Authorized personnel only
+              Private Access Only
+            </Typography>
+            <Typography variant="body" className="text-foreground/40 text-xs mt-2">
+              Lost access? Check your email for recovery instructions.
             </Typography>
           </div>
         </div>

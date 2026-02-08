@@ -3,12 +3,16 @@ import { dbConnect, User } from "@/lib/models";
 import { sendPasswordResetEmail } from "@/lib/email";
 import { emailSchema, validateData } from "@/lib/validation";
 import { safeDbOperation } from "@/lib/database";
-import { createErrorResponse, ValidationError } from "@/lib/errors";
+import { createErrorResponse, ValidationError, AuthenticationError } from "@/lib/errors";
 import { z } from "zod";
 import crypto from "crypto";
 
+// Secret key for accessing this endpoint (set in environment variables)
+const RESET_SECRET = process.env.PASSWORD_RESET_SECRET || 'change-this-secret-key';
+
 const forgotPasswordSchema = z.object({
   email: emailSchema,
+  secret: z.string().min(1, 'Secret key is required'),
 });
 
 export async function POST(request: NextRequest) {
@@ -18,6 +22,12 @@ export async function POST(request: NextRequest) {
     // Parse and validate request body
     const body = await request.json();
     const validatedData = validateData(forgotPasswordSchema, body);
+    
+    // Verify secret key to prevent unauthorized access
+    if (validatedData.secret !== RESET_SECRET) {
+      console.log('[FORGOT PASSWORD API] Invalid secret key provided');
+      throw new AuthenticationError('Unauthorized access');
+    }
     
     console.log('[FORGOT PASSWORD API] Email validated:', validatedData.email);
 

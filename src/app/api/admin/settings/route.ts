@@ -1,26 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
 import { dbConnect, Settings } from "@/lib/models";
-import { verifyToken, getTokenFromRequest, hasPermission } from "@/lib/auth";
+import { getAuthCookie, verifyAdminToken } from "@/lib/auth";
 import { getCachedData, invalidateCache } from "@/lib/cache";
+import { createErrorResponse, AuthenticationError } from "@/lib/errors";
 
 export async function GET(request: NextRequest) {
   try {
-    const token = getTokenFromRequest(request);
+    const token = getAuthCookie(request);
 
     if (!token) {
-      return NextResponse.json(
-        { message: "No token provided" },
-        { status: 401 }
-      );
+      throw new AuthenticationError('Authentication required');
     }
 
-    const user = await verifyToken(token);
+    const user = await verifyAdminToken(token);
 
-    if (!user || !hasPermission(user, 'manage_settings')) {
-      return NextResponse.json(
-        { message: "Insufficient permissions" },
-        { status: 403 }
-      );
+    if (!user) {
+      throw new AuthenticationError('Invalid authentication');
     }
 
     await dbConnect();
@@ -45,7 +40,7 @@ export async function GET(request: NextRequest) {
     );
 
     // Group settings by category for easier frontend consumption
-    const groupedSettings = settings.reduce((acc, setting) => {
+    const groupedSettings = settings.reduce((acc: any, setting: any) => {
       const cat = setting.category;
       if (!acc[cat]) {
         acc[cat] = [];
@@ -65,52 +60,55 @@ export async function GET(request: NextRequest) {
     }, {});
 
     return NextResponse.json({
+      success: true,
       message: "Settings retrieved successfully",
       settings: groupedSettings
     });
 
   } catch (error) {
     console.error("Get settings error:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    const errorResponse = createErrorResponse(error as Error, '/api/admin/settings');
+    return NextResponse.json(errorResponse, {
+      status: (error as any).statusCode || 500
+    });
   }
 }
 
 export async function PUT(request: NextRequest) {
   try {
-    const token = getTokenFromRequest(request);
+    const token = getAuthCookie(request);
 
     if (!token) {
-      return NextResponse.json(
-        { message: "No token provided" },
-        { status: 401 }
-      );
+      throw new AuthenticationError('Authentication required');
     }
 
-    const user = await verifyToken(token);
+    const user = await verifyAdminToken(token);
 
-    if (!user || !hasPermission(user, 'manage_settings')) {
-      return NextResponse.json(
-        { message: "Insufficient permissions" },
-        { status: 403 }
-      );
+    if (!user) {
+      throw new AuthenticationError('Invalid authentication');
     }
 
     const { settings } = await request.json();
 
     if (!settings || !Array.isArray(settings)) {
-      return NextResponse.json(
-        { message: "Settings array is required" },
-        { status: 400 }
-      );
+      return NextResponse.json({
+        success: false,
+        error: { message: "Settings array is required" }
+      }, { status: 400 });
     }
 
     await dbConnect();
 
     const updatedSettings = [];
     const errors = [];
+
+    // Get user ID from email (since AdminUser uses email as username)
+    const { User } = await import("@/lib/models");
+    const dbUser = await User.findOne({ email: user.username });
+    
+    if (!dbUser) {
+      throw new AuthenticationError('User not found');
+    }
 
     for (const setting of settings) {
       const { key, value, type, category, description, isPublic } = setting;
@@ -129,7 +127,7 @@ export async function PUT(request: NextRequest) {
             category: category.toLowerCase(),
             description,
             isPublic: isPublic || false,
-            updatedBy: user.id,
+            updatedBy: dbUser._id,
             updatedAt: new Date(),
           },
           {
@@ -161,6 +159,7 @@ export async function PUT(request: NextRequest) {
     await invalidateCache('settings:*');
 
     return NextResponse.json({
+      success: true,
       message: "Settings updated successfully",
       updatedSettings,
       errors: errors.length > 0 ? errors : undefined
@@ -168,9 +167,9 @@ export async function PUT(request: NextRequest) {
 
   } catch (error) {
     console.error("Update settings error:", error);
-    return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 }
-    );
+    const errorResponse = createErrorResponse(error as Error, '/api/admin/settings');
+    return NextResponse.json(errorResponse, {
+      status: (error as any).statusCode || 500
+    });
   }
 }

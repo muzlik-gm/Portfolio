@@ -232,6 +232,13 @@ export default function AdminDashboardPage() {
       icon: "projects"
     },
     {
+      title: "Security Center",
+      description: "Change password and monitor security",
+      action: "View Security",
+      href: "/admin/security",
+      icon: "security"
+    },
+    {
       title: "Site Analytics",
       description: "View portfolio performance metrics",
       action: "View Analytics", 

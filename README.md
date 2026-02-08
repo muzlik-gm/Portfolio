@@ -178,34 +178,52 @@ NEXTAUTH_SECRET=another-secret-key
 The portfolio includes a complete email system for password reset and notifications:
 
 ### Features
-- **Password Reset Flow** - Secure token-based password reset with 1-hour expiration
+- **Password Reset Flow** - Secure token-based password reset with secret-key protection
 - **Email Templates** - Professional HTML emails with plain text alternatives
 - **Anti-Spam Measures** - Proper headers, SPF/DKIM/DMARC support
-- **Multiple Email Types** - Password reset, welcome, password changed, account locked, login notifications
+- **Private Admin Architecture** - Secret-key required for password recovery
 
 ### Quick Setup
 
 1. **Choose an email provider** (Gmail, SendGrid, AWS SES, Mailgun)
 2. **Configure environment variables** in `.env.local`
-3. **Test your configuration**:
+3. **Set password reset secret** for recovery access
+4. **Test your configuration**:
    ```bash
    npx tsx scripts/test-email.ts your-email@example.com
    ```
 
 ### Documentation
-- **Setup Guide**: See [EMAIL_SETUP.md](./EMAIL_SETUP.md) for detailed configuration
-- **Implementation Details**: See [PASSWORD_RESET_IMPLEMENTATION.md](./PASSWORD_RESET_IMPLEMENTATION.md)
+- **Admin Setup**: See [ADMIN_SETUP_GUIDE.md](./ADMIN_SETUP_GUIDE.md) for admin panel setup
+- **Private Architecture**: See [PRIVATE_ADMIN_ARCHITECTURE.md](./PRIVATE_ADMIN_ARCHITECTURE.md) for security details
+- **Email Setup**: See [EMAIL_SETUP.md](./EMAIL_SETUP.md) for detailed email configuration
+- **Implementation**: See [PASSWORD_RESET_IMPLEMENTATION.md](./PASSWORD_RESET_IMPLEMENTATION.md) for technical details
 
 ### API Endpoints
-- `POST /api/auth/forgot-password` - Request password reset
+- `POST /api/auth/forgot-password` - Request password reset (requires secret key)
 - `POST /api/auth/reset-password` - Reset password with token
 - `GET /api/admin/test-email` - Check email configuration
 - `POST /api/admin/test-email` - Send test email
 
 ### Frontend Pages
-- `/admin/forgot-password` - Request password reset
+- `/admin/recovery?key=SECRET` - Password recovery (requires secret key)
 - `/admin/reset-password?token=xxx` - Reset password form
-- `/admin/login` - Login with "Forgot Password?" link
+- `/admin/login` - Admin login (private access only)
+
+### Important: Private Admin Panel
+
+This is a **private admin panel** for a personal portfolio. Password recovery requires a secret key:
+
+```env
+PASSWORD_RESET_SECRET=your-secret-key
+```
+
+Access recovery page:
+```
+https://yourdomain.com/admin/recovery?key=your-secret-key
+```
+
+**Save this URL securely!** It's your only way to recover access if you forget your password.
 
 ## 🧪 Testing
 

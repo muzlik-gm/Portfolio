@@ -58,19 +58,19 @@ export function getEmailTemplate(content: string, preheader?: string): string {
   `.trim();
 }
 
-// Password Reset Email
+// Password Reset Email (Discreet for private admin panel)
 export function getPasswordResetEmail(resetUrl: string, firstName?: string): { subject: string; html: string; text: string } {
   const greeting = firstName ? `Hi ${firstName}` : 'Hello';
   
   const content = `
     <h2 style="margin: 0 0 20px; font-size: 20px; font-weight: 600; color: #1a1a1a;">
-      Reset Your Password
+      Password Reset Request
     </h2>
     <p style="margin: 0 0 20px; font-size: 16px; line-height: 24px; color: #4a4a4a;">
       ${greeting},
     </p>
     <p style="margin: 0 0 20px; font-size: 16px; line-height: 24px; color: #4a4a4a;">
-      We received a request to reset your password. Click the button below to create a new password:
+      A password reset was requested for your account. Click the button below to set a new password:
     </p>
     <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
       <tr>
@@ -87,83 +87,67 @@ export function getPasswordResetEmail(resetUrl: string, firstName?: string): { s
     <p style="margin: 0 0 20px; font-size: 14px; line-height: 22px; color: #0070f3; word-break: break-all;">
       ${resetUrl}
     </p>
-    <p style="margin: 0 0 10px; font-size: 14px; line-height: 22px; color: #666666;">
-      <strong>This link will expire in 1 hour.</strong>
-    </p>
-    <p style="margin: 0; font-size: 14px; line-height: 22px; color: #666666;">
-      If you didn't request a password reset, please ignore this email or contact support if you have concerns.
-    </p>
+    <div style="padding: 16px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px; margin: 20px 0;">
+      <p style="margin: 0; font-size: 14px; line-height: 22px; color: #1a1a1a;">
+        <strong>Security Notice:</strong> This link expires in 1 hour. If you didn't request this reset, you can safely ignore this email.
+      </p>
+    </div>
   `;
 
   const textContent = `
 ${greeting},
 
-We received a request to reset your password. Click the link below to create a new password:
+A password reset was requested for your account. Click the link below to set a new password:
 
 ${resetUrl}
 
-This link will expire in 1 hour.
-
-If you didn't request a password reset, please ignore this email or contact support if you have concerns.
+SECURITY NOTICE: This link expires in 1 hour. If you didn't request this reset, you can safely ignore this email.
 
 ---
-This email was sent by ${process.env.SMTP_FROM_NAME || 'Your App'}
+This is an automated security email
   `.trim();
 
   return {
-    subject: 'Reset Your Password',
-    html: getEmailTemplate(content, 'Reset your password - This link expires in 1 hour'),
+    subject: 'Password Reset Request',
+    html: getEmailTemplate(content, 'Reset your password - Link expires in 1 hour'),
     text: textContent,
   };
 }
 
-// Password Changed Confirmation Email
+// Password Changed Confirmation Email (Discreet)
 export function getPasswordChangedEmail(firstName?: string): { subject: string; html: string; text: string } {
   const greeting = firstName ? `Hi ${firstName}` : 'Hello';
   
   const content = `
     <h2 style="margin: 0 0 20px; font-size: 20px; font-weight: 600; color: #1a1a1a;">
-      Password Changed Successfully
+      Password Updated
     </h2>
     <p style="margin: 0 0 20px; font-size: 16px; line-height: 24px; color: #4a4a4a;">
       ${greeting},
     </p>
     <p style="margin: 0 0 20px; font-size: 16px; line-height: 24px; color: #4a4a4a;">
-      Your password has been changed successfully. You can now log in with your new password.
+      Your password has been successfully updated. You can now log in with your new credentials.
     </p>
-    <div style="padding: 20px; background-color: #f0f9ff; border-left: 4px solid #0070f3; border-radius: 4px; margin: 20px 0;">
+    <div style="padding: 20px; background-color: #f0f9ff; border-left: 4px solid: #0070f3; border-radius: 4px; margin: 20px 0;">
       <p style="margin: 0; font-size: 14px; line-height: 22px; color: #1a1a1a;">
-        <strong>Security Tip:</strong> If you didn't make this change, please contact our support team immediately.
+        <strong>Security Alert:</strong> If you didn't make this change, please secure your account immediately.
       </p>
     </div>
-    <p style="margin: 0; font-size: 14px; line-height: 22px; color: #666666;">
-      For your security, we recommend:
-    </p>
-    <ul style="margin: 10px 0 0; padding-left: 20px; font-size: 14px; line-height: 22px; color: #666666;">
-      <li>Using a unique password for each account</li>
-      <li>Enabling two-factor authentication when available</li>
-      <li>Never sharing your password with anyone</li>
-    </ul>
   `;
 
   const textContent = `
 ${greeting},
 
-Your password has been changed successfully. You can now log in with your new password.
+Your password has been successfully updated. You can now log in with your new credentials.
 
-SECURITY TIP: If you didn't make this change, please contact our support team immediately.
-
-For your security, we recommend:
-- Using a unique password for each account
-- Enabling two-factor authentication when available
-- Never sharing your password with anyone
+SECURITY ALERT: If you didn't make this change, please secure your account immediately.
 
 ---
-This email was sent by ${process.env.SMTP_FROM_NAME || 'Your App'}
+This is an automated security email
   `.trim();
 
   return {
-    subject: 'Password Changed Successfully',
+    subject: 'Password Updated',
     html: getEmailTemplate(content, 'Your password has been changed'),
     text: textContent,
   };
