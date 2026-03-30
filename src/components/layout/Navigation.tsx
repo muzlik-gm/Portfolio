@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
+import { Icon } from "@/components/ui";
 import { scrollToElement } from "@/lib/utils";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -11,50 +13,46 @@ interface NavigationProps {
 }
 
 const navigationItems = [
-  { id: "home", label: "Home", href: "/" },
-  { id: "about", label: "About", href: "/about" },
-  { id: "projects", label: "Projects", href: "/projects" },
-  { id: "blog", label: "Blog", href: "/blog" },
-  { id: "contact", label: "Contact", href: "/contact" },
+  { id: "home", label: "Home", href: "/", icon: "home" },
+  { id: "about", label: "About", href: "/about", icon: "about" },
+  { id: "projects", label: "Projects", href: "/projects", icon: "projects" },
+  { id: "blog", label: "Blog", href: "/blog", icon: "blog" },
+  { id: "contact", label: "Contact", href: "/contact", icon: "contact" },
 ];
 
 export function Navigation({ className = "" }: NavigationProps) {
-  const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
+  const [scrollActiveSection, setScrollActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const router = useRouter();
   const lenis = useSmoothScroll();
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    setMounted(true);
-    
-    // Set initial active section based on current path
-    const path = window.location.pathname;
-    const currentItem = navigationItems.find(item => item.href === path);
-    if (currentItem) {
-      setActiveSection(currentItem.id);
-    } else {
-      setActiveSection("home");
-    }
+  // Determine active section based on current path and scroll position
+  const activeSection = pathname === "/"
+    ? scrollActiveSection
+    : (navigationItems.find(item => item.href === pathname)?.id || "home");
 
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
       
-      // Only update active section on home page
+      // Only update active section based on scroll on home page
       if (window.location.pathname === "/") {
         const sections = navigationItems.map(item => item.id);
         const currentSection = sections.find(section => {
           const element = document.getElementById(section);
           if (element) {
             const rect = element.getBoundingClientRect();
-            return rect.top <= 100 && rect.bottom >= 100;
+            // Using a slightly more generous buffer for active section detection
+            return rect.top <= 150 && rect.bottom >= 150;
           }
           return false;
         });
         
-        if (currentSection) {
-          setActiveSection(currentSection);
+        if (currentSection && currentSection !== scrollActiveSection) {
+          setScrollActiveSection(currentSection);
         }
       }
     };
@@ -71,15 +69,18 @@ export function Navigation({ className = "" }: NavigationProps) {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
+  }, [scrollActiveSection]);
 
   const handleNavClick = (item: typeof navigationItems[0]) => {
-    setActiveSection(item.id);
+    if (pathname === "/" && item.href === "/") {
+      setScrollActiveSection(item.id);
+    }
+
     if (item.href) {
       // Use Next.js navigation instead of direct window.location
       const currentPath = window.location.pathname;
       if (currentPath !== item.href) {
-        window.location.href = item.href;
+        router.push(item.href);
       } else {
         if (lenis.current && !prefersReducedMotion) {
           lenis.current.scrollTo(`#${item.id}`, { offset: -80 });
@@ -131,6 +132,7 @@ export function Navigation({ className = "" }: NavigationProps) {
               <motion.button
                 key={item.id}
                 onClick={() => handleNavClick(item)}
+                aria-current={activeSection === item.id ? "page" : undefined}
                 className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
                   activeSection === item.id 
                     ? "text-[#8b635c]" 
@@ -187,17 +189,20 @@ function MobileNavigation({
             <motion.button
               key={item.id}
               onClick={() => onNavClick(item)}
-              className={`relative flex flex-col items-center px-4 py-2 ${
+              aria-current={activeSection === item.id ? "page" : undefined}
+              className={`relative flex flex-col items-center px-1 py-1 transition-colors duration-300 ${
                 activeSection === item.id 
                   ? "text-[#8b635c]" 
-                  : "text-foreground/70"
+                  : "text-foreground/70 hover:text-foreground"
               }`}
-              whileTap={prefersReducedMotion ? {} : { scale: 0.95 }}
+              whileTap={prefersReducedMotion ? {} : { scale: 0.9 }}
             >
-              <div className={`w-2 h-2 rounded-full mb-1 transition-colors duration-300 ${
-                activeSection === item.id ? "bg-[#8b635c]" : "bg-foreground/30"
-              }`} />
-              <span className="text-xs font-medium">{item.label}</span>
+              <div className={`mb-1 transition-transform duration-300 ${
+                activeSection === item.id ? "scale-110" : "scale-100"
+              }`}>
+                <Icon name={item.icon} size="sm" />
+              </div>
+              <span className="text-[10px] font-medium leading-none">{item.label}</span>
             </motion.button>
           ))}
         </div>

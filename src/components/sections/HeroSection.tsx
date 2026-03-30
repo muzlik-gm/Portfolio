@@ -38,7 +38,7 @@ export function HeroSection() {
       <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
         
         {/* Code Window - Static */}
-        <div className="absolute top-20 right-4 md:right-8 lg:right-16 bg-background/80 backdrop-blur-md border border-accent/20 rounded-lg p-3 shadow-2xl w-48 md:w-56 opacity-80">
+        <div className="hidden md:block absolute top-20 right-4 md:right-8 lg:right-16 bg-background/80 backdrop-blur-md border border-accent/20 rounded-lg p-3 shadow-2xl w-48 md:w-56 opacity-80">
           <div className="flex items-center gap-2 mb-3">
             <div className="flex gap-1.5">
               <div className="w-3 h-3 rounded-full bg-red-500/60" />
@@ -49,14 +49,14 @@ export function HeroSection() {
           </div>
           <div className="font-mono text-xs space-y-1">
             <div className="text-purple-400">const <span className="text-blue-400">buildProject</span> = () =&gt; {'{'}</div>
-            <div className="text-foreground/60 pl-4">console.log(<span className="text-green-400">'Building...'</span>);</div>
+            <div className="text-foreground/60 pl-4">console.log(<span className="text-green-400">&apos;Building...&apos;</span>);</div>
             <div className="text-foreground/60 pl-4">deploy();</div>
             <div className="text-purple-400">{'}'}</div>
           </div>
         </div>
 
         {/* Terminal - Static */}
-        <div className="absolute bottom-4 right-[25%] md:right-[28%] lg:right-[30%] bg-black/70 backdrop-blur-md border border-green-500/30 rounded-lg p-3 shadow-2xl w-48 opacity-80">
+        <div className="hidden lg:block absolute bottom-4 right-[25%] md:right-[28%] lg:right-[30%] bg-black/70 backdrop-blur-md border border-green-500/30 rounded-lg p-3 shadow-2xl w-48 opacity-80">
           <div className="flex items-center gap-2 mb-2">
             <div className="w-2 h-2 rounded-full bg-green-500" />
             <span className="text-xs text-green-400 font-mono">terminal</span>
@@ -70,7 +70,7 @@ export function HeroSection() {
         </div>
 
         {/* Stats Panel - Static */}
-        <div className="absolute top-1/3 left-4 md:left-8 lg:left-12 bg-background/70 backdrop-blur-md border border-primary/20 rounded-lg p-2.5 shadow-2xl opacity-80">
+        <div className="hidden sm:block absolute top-1/3 left-4 md:left-8 lg:left-12 bg-background/70 backdrop-blur-md border border-primary/20 rounded-lg p-2.5 shadow-2xl opacity-80">
           <div className="text-[10px] font-semibold text-foreground/70 mb-1.5">System Status</div>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
@@ -90,18 +90,18 @@ export function HeroSection() {
         </div>
 
         {/* Tech Icons - Static */}
-        <div className="absolute top-[35%] right-[28%] bg-accent/20 backdrop-blur-sm border border-accent/40 rounded-lg p-2 opacity-70">
+        <div className="hidden md:block absolute top-[35%] right-[28%] bg-accent/20 backdrop-blur-sm border border-accent/40 rounded-lg p-2 opacity-70">
           <FileCode2 className="w-5 h-5 text-accent" />
         </div>
 
-        <div className="absolute bottom-[35%] right-[20%] bg-primary/20 backdrop-blur-sm border border-primary/40 rounded-lg p-2 opacity-70">
+        <div className="hidden md:block absolute bottom-[35%] right-[20%] bg-primary/20 backdrop-blur-sm border border-primary/40 rounded-lg p-2 opacity-70">
           <Server className="w-5 h-5 text-primary" />
         </div>
 
       </div>
 
       {/* Main Content */}
-      <div className="absolute top-24 left-6 md:left-12 z-10 max-w-md space-y-4" style={{ pointerEvents: 'auto' }}>
+      <div className="absolute top-20 md:top-24 left-6 md:left-12 z-10 max-w-md space-y-4" style={{ pointerEvents: 'auto' }}>
         {/* Name */}
         <BreathingGlow intensity="low" className="inline-block">
           <Typography variant="hero" className="font-bold text-foreground text-left">
@@ -166,7 +166,7 @@ export function HeroSection() {
             size="lg" 
             className="min-w-[160px]"
           >
-            Let's Connect
+            Let&apos;s Connect
           </Button>
         </motion.div>
       </div>
@@ -191,13 +191,13 @@ export function HeroSection() {
       </motion.div>
 
       {/* Decorative Elements - Static */}
-      <div className="absolute top-1/4 left-10 opacity-20">
+      <div className="hidden sm:block absolute top-1/4 left-10 opacity-20">
         <Atom className="w-6 h-6 text-accent" />
       </div>
-      <div className="absolute top-1/3 right-16 opacity-25">
+      <div className="hidden sm:block absolute top-1/3 right-16 opacity-25">
         <FileCode2 className="w-4 h-4 text-primary" />
       </div>
-      <div className="absolute bottom-1/4 left-1/4 opacity-20">
+      <div className="hidden sm:block absolute bottom-1/4 left-1/4 opacity-20">
         <Server className="w-5 h-5 text-secondary" />
       </div>
     </Section>
