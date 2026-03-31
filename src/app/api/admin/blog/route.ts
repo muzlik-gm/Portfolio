@@ -61,18 +61,17 @@ export async function GET(request: NextRequest) {
     const sort: any = {};
     sort[sortBy] = sortOrder === 'desc' ? -1 : 1;
 
-    // Get posts with pagination - optimized with projection and lean
-    const posts = await Content.find(query)
-      .populate('author', 'firstName lastName email')
-      .sort(sort)
-      .skip(skip)
-      .limit(limit)
-      .select('-versions -content') // Exclude heavy fields from list view
-      .lean(); // Use lean queries for better performance
-
-    // Get total count for pagination - optimized
-    const total = await Content.find(query)
-      .countDocuments();
+    // Get posts and total count in parallel for better performance
+    const [posts, total] = await Promise.all([
+      Content.find(query)
+        .populate('author', 'firstName lastName email')
+        .sort(sort)
+        .skip(skip)
+        .limit(limit)
+        .select('-versions -content') // Exclude heavy fields from list view
+        .lean(), // Use lean queries for better performance
+      Content.countDocuments(query)
+    ]);
 
     // Transform data to match expected format - optimized mapping
     const transformedPosts = posts.map((post: any) => ({
@@ -199,7 +198,7 @@ export async function POST(request: NextRequest) {
 
     const errorResponse = createErrorResponse(error as Error, '/api/admin/blog');
     return NextResponse.json(errorResponse, {
-      status: (error as any).statusCode || 500
+      status: (error as { statusCode?: number }).statusCode || 500
     });
   }
 }
