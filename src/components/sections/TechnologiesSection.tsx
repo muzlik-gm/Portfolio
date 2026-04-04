@@ -1,6 +1,5 @@
 "use client";
 
-import { Section, Typography } from "@/components/ui";
 import LogoLoop from "@/components/ui/LogoLoop";
 import { 
   SiReact, 
@@ -30,10 +29,10 @@ const techLogos = [
 
 export function TechnologiesSection() {
   return (
-    <div className="relative bg-surface/20 py-4">
-      <div className="container mx-auto">
-        {/* Logo Loop - No text, just icons */}
-        <div className="relative" style={{ height: '60px', overflow: 'hidden' }}>
+    <div className="relative py-8 bg-background">
+      <div className="container mx-auto px-6">
+        <div className="relative bg-white border-[3px] border-[#60594d] rounded-2xl py-6 shadow-pop overflow-hidden">
+          <div className="absolute inset-0 halftone-pattern-subtle opacity-20 pointer-events-none" />
           <LogoLoop
             logos={techLogos}
             speed={60}

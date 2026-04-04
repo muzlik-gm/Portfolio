@@ -9,7 +9,7 @@ interface ProjectImageProps {
   className?: string;
 }
 
-export function ProjectImage({ projectId, title, category, className = "" }: ProjectImageProps) {
+export function ProjectImage({ projectId, className = "" }: ProjectImageProps) {
   // Generate meaningful visual representations for each project
   const getProjectVisual = () => {
     switch (projectId) {

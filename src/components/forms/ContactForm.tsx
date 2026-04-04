@@ -278,7 +278,7 @@ function FormField({
   rows = 4,
   required = false
 }: FormFieldProps) {
-  const baseClasses = "w-full px-4 py-3 bg-surface/30 border-[3px] border-[#8b635c]/60 rounded-xl text-foreground placeholder-foreground/50 focus:outline-none focus:border-[#8b635c] focus:bg-surface/50 transition-all duration-300";
+  const baseClasses = "w-full px-4 py-3 bg-white border-[3px] border-[#60594d] rounded-xl text-[#60594d] placeholder-[#60594d]/50 focus:outline-none focus:shadow-pop-lg transition-all duration-150";
   const errorClasses = error ? "border-red-500/50 focus:border-red-500" : "";
   const inputId = `field-${label.toLowerCase().replace(/\s+/g, '-')}`;
 
@@ -286,10 +286,10 @@ function FormField({
     <div className="space-y-2">
       <label
         htmlFor={inputId}
-        className="block text-sm font-medium text-foreground/80"
+        className="block text-sm font-black text-[#60594d] uppercase tracking-wider"
       >
         {label}
-        {required && <span className="text-red-500 ml-1" aria-label="required">*</span>}
+        {required && <span className="text-[#8b635c] ml-1" aria-label="required">*</span>}
       </label>
 
       {type === 'textarea' ? (
@@ -302,12 +302,12 @@ function FormField({
           required={required}
           aria-invalid={!!error}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          className={`${baseClasses} ${errorClasses} resize-none`}
+          className={`${baseClasses} ${errorClasses} resize-none shadow-pop`}
           whileFocus={{
-            boxShadow: "0 0 0 3px rgba(139, 99, 92, 0.1)",
-            scale: 1.01
+            translateY: -2,
+            translateX: -2
           }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.1 }}
         />
       ) : (
         <motion.input
@@ -319,12 +319,12 @@ function FormField({
           required={required}
           aria-invalid={!!error}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          className={`${baseClasses} ${errorClasses}`}
+          className={`${baseClasses} ${errorClasses} shadow-pop`}
           whileFocus={{
-            boxShadow: "0 0 0 3px rgba(139, 99, 92, 0.1)",
-            scale: 1.01
+            translateY: -2,
+            translateX: -2
           }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: 0.1 }}
         />
       )}
 

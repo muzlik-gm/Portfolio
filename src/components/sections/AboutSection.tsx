@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Section, Typography, ProfileImage, TechStack } from "@/components/ui";
 import { ParallaxBackground } from "@/components/effects";
-import { personalInfo, timeline, skills, achievements, getSkillsByCategory } from "@/data/about";
+import { personalInfo, timeline, achievements, getSkillsByCategory } from "@/data/about";
 import { scrollReveal, staggerContainer, createSweepingTextAnimation } from "@/lib/animations";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -12,14 +12,13 @@ import { useEffect, useRef } from "react";
 
 export function AboutSection() {
   const prefersReducedMotion = useReducedMotion();
-  const aboutRef = useRef<HTMLDivElement>(null);
   const bioRef = useRef<HTMLParagraphElement>(null);
 
   // Intersection observer for text animations
   const { ref: sectionRef, isIntersecting } = useIntersectionObserver({
     threshold: 0.3,
     triggerOnce: true
-  });
+  }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
 
   // Apply sweeping text animation
   useEffect(() => {
@@ -40,37 +39,14 @@ export function AboutSection() {
   ];
 
   return (
-    <div ref={sectionRef as any}>
+    <div ref={sectionRef}>
       <Section
         id="about"
-        className="about-section fade-in-section grid-pattern-dots relative overflow-hidden"
+        className="about-section fade-in-section halftone-pattern-subtle relative overflow-hidden"
       >
       {/* Multi-layer Background Pattern */}
       <div className="absolute inset-0 overflow-hidden opacity-30">
         <ParallaxBackground speed="slow" className="absolute inset-0 parallax-bg">
-          {/* Stacked peaks background */}
-          <div className="absolute inset-0 opacity-15">
-            <img 
-              src="/stacked-peaks-haikei.svg" 
-              alt="Mountain peaks"
-              className="w-full h-full object-cover"
-              style={{ 
-                filter: 'hue-rotate(200deg) saturate(0.6)',
-              }}
-            />
-          </div>
-          
-          {/* Subtle wave background */}
-          <div className="absolute inset-0 opacity-10">
-            <img 
-              src="/wave-haikei.svg" 
-              alt="Background waves"
-              className="w-full h-full object-cover"
-              style={{ 
-                filter: 'hue-rotate(60deg) saturate(0.6)',
-              }}
-            />
-          </div>
           
           <div className="absolute inset-0 bg-primary/5" />
           
@@ -165,9 +141,9 @@ export function AboutSection() {
             {/* Mission Statement */}
             <motion.div
               variants={scrollReveal}
-              className="bg-surface/30 backdrop-blur-sm rounded-2xl p-8 border border-accent/30"
+              className="bg-white border-[3px] border-[#60594d] rounded-2xl p-8 shadow-pop"
             >
-              <Typography variant="subheading" className="text-accent mb-4">
+              <Typography variant="subheading" className="text-[#8b635c] font-black uppercase mb-4">
                 My Mission
               </Typography>
               <Typography variant="body" className="text-foreground/80 leading-relaxed">
@@ -177,7 +153,7 @@ export function AboutSection() {
 
             {/* Core Values */}
             <motion.div variants={scrollReveal} className="space-y-6">
-              <Typography variant="subheading" className="text-foreground">
+              <Typography variant="subheading" className="text-[#60594d] font-bold uppercase">
                 Core Values
               </Typography>
               <div className="grid grid-cols-1 gap-4">
@@ -186,9 +162,9 @@ export function AboutSection() {
                     key={value}
                     variants={scrollReveal}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-background/50 rounded-xl p-4 border border-accent/30 hover:border-accent/50 transition-colors"
+                    className="bg-white rounded-xl p-4 border-[3px] border-[#60594d] shadow-pop hover:shadow-pop-lg transition-all"
                   >
-                    <Typography variant="body" className="text-sm font-medium text-foreground/90">
+                    <Typography variant="body" className="text-sm font-black text-[#60594d] uppercase">
                       {value}
                     </Typography>
                   </motion.div>
@@ -245,16 +221,16 @@ export function AboutSection() {
                     className="relative flex flex-col md:flex-row items-start gap-6 md:gap-8"
                   >
                     {/* Timeline Dot - Adjust positioning for mobile */}
-                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-accent shadow-md">
-                      <span className="text-accent font-bold text-sm">
+                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-[#dcbf85] border-[#60594d] shadow-pop-accent">
+                      <span className="text-[#60594d] font-black text-sm">
                         {item.year.slice(-2)}
                       </span>
                     </div>
 
                     {/* Timeline Content - Full width on mobile, flex-1 on larger screens */}
-                    <div className="w-full md:flex-1 bg-background/80 backdrop-blur-md rounded-2xl p-6 md:p-8 border-2 border-accent/30 hover:border-accent/50 transition-all duration-300 shadow-soft hover:shadow-medium group">
+                    <div className="w-full md:flex-1 bg-white rounded-2xl p-6 md:p-8 border-[3px] border-[#60594d] transition-all duration-300 shadow-pop hover:shadow-pop-lg group">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
-                        <Typography variant="body" className="font-semibold text-foreground">
+                        <Typography variant="body" className="font-black text-[#60594d] uppercase">
                           {item.title}
                         </Typography>
                         <span className="text-xs text-foreground/50 font-medium self-start sm:self-center">
@@ -288,7 +264,7 @@ export function AboutSection() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 lg:gap-8">
             {skillCategories.map((category, categoryIndex) => {
-              const categorySkills = getSkillsByCategory(category.id as any);
+              const categorySkills = getSkillsByCategory(category.id as "frontend" | "backend" | "game" | "tools");
               
               return (
                 <motion.div
@@ -297,8 +273,8 @@ export function AboutSection() {
                   transition={{ delay: categoryIndex * 0.1 }}
                   className="space-y-4"
                 >
-                  <div className="bg-surface/30 backdrop-blur-sm rounded-xl p-4 text-center border border-accent/30">
-                    <Typography variant="body" className="font-semibold text-foreground">
+                  <div className="bg-[#93a29b] rounded-xl p-4 text-center border-[3px] border-[#60594d] shadow-pop">
+                    <Typography variant="body" className="font-black text-white uppercase italic">
                       {category.label}
                     </Typography>
                   </div>

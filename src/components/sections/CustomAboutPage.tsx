@@ -1,22 +1,17 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { useRef, useState } from "react";
 import {
-  Section,
   Typography,
   ProfileImage,
-  TechStack,
   Card,
   Button
 } from "@/components/ui";
-import { ParallaxBackground, MorphingShapes } from "@/components/effects";
-import { personalInfo, timeline, skills, achievements, getSkillsByCategory } from "@/data/about";
-import { projects, getFeaturedProjects } from "@/data/projects";
-import { scrollReveal, staggerContainer, createSweepingTextAnimation } from "@/lib/animations";
+import { personalInfo, timeline, getSkillsByCategory } from "@/data/about";
+import { getFeaturedProjects } from "@/data/projects";
+import { scrollReveal, staggerContainer } from "@/lib/animations";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { useScrollAnimations } from "@/hooks/useScrollAnimations";
 import {
   Code2,
   Palette,
@@ -33,41 +28,24 @@ import {
   Wrench,
   Gamepad2,
   Monitor,
-  Smartphone,
   Layers,
   Zap,
   Cpu,
-  HardDrive,
   GitBranch,
   Box
 } from "lucide-react";
 
-// Custom hook for scroll-based progress
-const useScrollProgress = () => {
-  const { scrollYProgress } = useScroll();
-  return scrollYProgress;
-};
-
 export function CustomAboutPage() {
-  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeSkillCategory, setActiveSkillCategory] = useState('frontend');
 
-  // Scroll animations
-  const scrollProgress = useScrollProgress();
-
   // Intersection observers for different sections
-  const heroRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const skillsRef = useRef<HTMLDivElement>(null);
-  const portfolioRef = useRef<HTMLDivElement>(null);
-  const contactRef = useRef<HTMLDivElement>(null);
 
-  const { ref: heroObserverRef, isIntersecting: heroVisible } = useIntersectionObserver({ threshold: 0.3 });
-  const { ref: timelineObserverRef, isIntersecting: timelineVisible } = useIntersectionObserver({ threshold: 0.2 });
-  const { ref: skillsObserverRef, isIntersecting: skillsVisible } = useIntersectionObserver({ threshold: 0.3 });
-  const { ref: portfolioObserverRef, isIntersecting: portfolioVisible } = useIntersectionObserver({ threshold: 0.3 });
-  const { ref: contactObserverRef, isIntersecting: contactVisible } = useIntersectionObserver({ threshold: 0.3 });
+  const { ref: heroObserverRef, isIntersecting: heroVisible } = useIntersectionObserver({ threshold: 0.3 }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
+  const { ref: timelineObserverRef, isIntersecting: timelineVisible } = useIntersectionObserver({ threshold: 0.2 }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
+  const { ref: skillsObserverRef, isIntersecting: skillsVisible } = useIntersectionObserver({ threshold: 0.3 }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
+  const { ref: portfolioObserverRef, isIntersecting: portfolioVisible } = useIntersectionObserver({ threshold: 0.3 }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
+  const { ref: contactObserverRef, isIntersecting: contactVisible } = useIntersectionObserver({ threshold: 0.3 }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
 
   // Skill categories with icons
   const skillCategories = [
@@ -82,7 +60,7 @@ export function CustomAboutPage() {
 
   // Technology icon mapping function
   const getTechnologyIcon = (techName: string) => {
-    const iconMap: { [key: string]: any } = {
+    const iconMap: Record<string, React.ElementType> = {
       'React': Code2,
       'Next.js': Monitor,
       'TypeScript': Cpu,
@@ -127,18 +105,12 @@ export function CustomAboutPage() {
   return (
     <div ref={containerRef} className="relative">
       {/* Background Effects */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <ParallaxBackground speed="slow">
-          <div className="absolute inset-0 bg-primary/5" />
-          <MorphingShapes />
-        </ParallaxBackground>
-      </div>
+      <div className="fixed inset-0 pointer-events-none z-0 bg-[#dcbf85] halftone-pattern" />
 
       {/* Hero Section - Unique Layout */}
       <motion.section
         ref={heroObserverRef}
-        className="min-h-screen flex items-center justify-center relative overflow-hidden"
-        style={{ y: useTransform(scrollProgress, [0, 0.3], [0, -100]) }}
+        className="min-h-[80vh] flex items-center justify-center relative overflow-hidden pt-32 pb-20"
       >
         <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
           {/* Left: Personal Branding */}
@@ -150,15 +122,19 @@ export function CustomAboutPage() {
           >
             <div className="space-y-4">
               <motion.div variants={scrollReveal}>
-                <Typography variant="heading" className="text-foreground">
+                <div className="inline-block bg-[#8b635c] border-[4px] border-[#60594d] px-8 py-3 shadow-pop mb-4">
+                  <Typography variant="hero" className="text-[#ddd78d] !mb-0 !text-6xl">
                     Hamza
                   </Typography>
+                </div>
               </motion.div>
 
               <motion.div variants={scrollReveal} transition={{ delay: 0.2 }}>
-                <Typography variant="subheading" className="text-foreground/80">
-                  Web & Game Developer
-                </Typography>
+                <div className="inline-block bg-[#ddd78d] border-[3px] border-[#60594d] px-6 py-2 shadow-pop-sm">
+                  <Typography variant="subheading" className="text-[#60594d] font-black uppercase tracking-widest !mb-0">
+                    Web & Game Developer
+                  </Typography>
+                </div>
               </motion.div>
 
               <motion.div variants={scrollReveal} transition={{ delay: 0.4 }}>
@@ -172,25 +148,27 @@ export function CustomAboutPage() {
             </div>
 
             <motion.div variants={scrollReveal} transition={{ delay: 0.6 }}>
-              <Typography variant="body" className="text-lg leading-relaxed text-foreground/80">
-                {personalInfo.bio}
-              </Typography>
+              <div className="bg-white border-[3px] border-[#60594d] p-8 shadow-pop relative">
+                <div className="absolute -top-4 -left-4 w-8 h-8 bg-[#8b635c] border-[3px] border-[#60594d] rotate-12" />
+                <Typography variant="body" className="text-lg leading-relaxed text-[#60594d] font-bold">
+                  {personalInfo.bio}
+                </Typography>
+              </div>
             </motion.div>
 
             <motion.div variants={scrollReveal} transition={{ delay: 0.8 }}>
-               <div className="flex flex-col sm:flex-row gap-4">
-                 <Button variant="primary" size="lg" className="whitespace-normal min-h-[3rem] flex items-center justify-center gap-2">
-                   <span>View My Work</span>
-                   <ChevronRight className="w-4 h-4" />
+               <div className="flex flex-col sm:flex-row gap-6">
+                 <Button variant="primary" size="lg" className="!py-5 flex-1 shadow-pop">
+                   View My Work ↗
                  </Button>
-                 <Button variant="secondary" size="lg" className="whitespace-normal min-h-[3rem] flex items-center justify-center gap-2">
-                   <span>Get In Touch</span>
-                   <Mail className="w-4 h-4" />
+                 <Button variant="secondary" size="lg" className="!py-5 flex-1 shadow-pop">
+                   Get In Touch ✉
                  </Button>
                </div>
              </motion.div>
           </motion.div>
 
+          {/* Right: Visual Profile */}
           {/* Right: Visual Profile */}
           <motion.div
             variants={scrollReveal}
@@ -199,39 +177,39 @@ export function CustomAboutPage() {
             transition={{ delay: 0.3 }}
             className="relative"
           >
-            <div className="relative w-80 h-80 mx-auto">
-              {/* Animated background circles */}
+            <div className="relative w-full max-w-md mx-auto aspect-square">
+              {/* Animated background elements */}
               <motion.div
-                className="absolute inset-0 border-2 border-primary/20 rounded-full"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              />
-              <motion.div
-                className="absolute inset-4 border border-accent/20 rounded-full"
-                animate={{ rotate: -360 }}
-                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0 border-[6px] border-[#60594d] bg-[#ddd78d] shadow-pop rotate-3"
+                animate={{ rotate: [3, -3, 3] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               />
 
-              {/* Profile Image */}
-              <div className="absolute inset-8 rounded-full overflow-hidden border-4 border-background shadow-2xl">
-                <ProfileImage className="w-full h-full object-cover" />
+              <div className="absolute inset-0 border-[6px] border-[#60594d] overflow-hidden bg-white -rotate-3 shadow-pop transition-transform hover:rotate-0 duration-500">
+                <ProfileImage className="w-full h-full object-cover scale-110 grayscale hover:grayscale-0 transition-all duration-500" />
+                <div className="absolute inset-0 halftone-pattern opacity-30 pointer-events-none" />
+
+                {/* Name Label */}
+                <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#8b635c] border-[3px] border-[#60594d] px-6 py-2 shadow-pop-sm rotate-2">
+                  <span className="text-[#ddd78d] font-black uppercase tracking-tighter text-2xl">HAMZA.DEV</span>
+                </div>
               </div>
 
-              {/* Floating skill badges */}
+              {/* Floating skill icons */}
               <motion.div
-                className="absolute -top-4 -left-4 bg-accent/10 backdrop-blur-sm rounded-full p-3 border border-accent/30 shadow-sm"
-                animate={{ y: [-5, 5, -5] }}
-                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -top-6 -right-6 bg-[#ddd78d] border-[3px] border-[#60594d] p-4 shadow-pop-sm z-20"
+                animate={{ y: [-8, 8, -8], rotate: [0, 10, 0] }}
+                transition={{ duration: 4, repeat: Infinity }}
               >
-                <Code2 className="w-6 h-6 text-accent" />
+                <Code2 className="w-8 h-8 text-[#60594d]" />
               </motion.div>
 
               <motion.div
-                className="absolute -bottom-4 -right-4 bg-accent/10 backdrop-blur-sm rounded-full p-3 border border-accent/30 shadow-sm"
-                animate={{ y: [5, -5, 5] }}
-                transition={{ duration: 4, repeat: Infinity }}
+                className="absolute -bottom-6 -left-6 bg-[#93a29b] border-[3px] border-[#60594d] p-4 shadow-pop-sm z-20"
+                animate={{ y: [8, -8, 8], rotate: [0, -10, 0] }}
+                transition={{ duration: 5, repeat: Infinity }}
               >
-                <Rocket className="w-6 h-6 text-accent" />
+                <Rocket className="w-8 h-8 text-[#60594d]" />
               </motion.div>
             </div>
           </motion.div>
@@ -320,7 +298,7 @@ export function CustomAboutPage() {
             animate={skillsVisible ? "visible" : "hidden"}
             className="flex justify-center mb-12"
           >
-            <div className="flex bg-background/80 backdrop-blur-sm rounded-2xl p-2 border border-primary/20">
+            <div className="flex bg-white rounded-2xl p-2 border-[3px] border-[#60594d] shadow-pop">
               {skillCategories.map((category, index) => {
                 const Icon = category.icon;
                 const isActive = activeSkillCategory === category.id;
@@ -331,10 +309,10 @@ export function CustomAboutPage() {
                     variants={scrollReveal}
                     transition={{ delay: index * 0.1 }}
                     onClick={() => setActiveSkillCategory(category.id)}
-                    className={`flex items-center gap-3 px-6 py-3 rounded-xl font-bold transition-all ${
+                    className={`flex items-center gap-3 px-6 py-3 rounded-xl font-black uppercase tracking-wider transition-all ${
                       isActive
-                        ? 'bg-accent text-[#fafaf9] shadow-lg border-2 border-accent'
-                        : 'text-foreground/70 hover:text-accent hover:bg-accent/5'
+                        ? 'bg-[#8b635c] text-white shadow-pop-accent -translate-y-1 -translate-x-1'
+                        : 'text-[#60594d]/70 hover:text-[#60594d] hover:bg-[#dcbf85]/20'
                     }`}
                   >
                     <Icon className="w-5 h-5" />
@@ -354,7 +332,7 @@ export function CustomAboutPage() {
           >
             <Card className="p-8">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                {getSkillsByCategory(activeSkillCategory as any).map((skill, index) => (
+                {getSkillsByCategory(activeSkillCategory as "frontend" | "backend" | "game" | "tools").map((skill, index) => (
                   <motion.div
                     key={skill.name}
                     variants={scrollReveal}
@@ -515,14 +493,14 @@ export function CustomAboutPage() {
             <div className="space-y-4">
               <motion.div variants={scrollReveal}>
                 <Typography variant="heading" className="text-foreground">
-                  Let's Build Something Amazing
+                  Let&apos;s Build Something Amazing
                 </Typography>
               </motion.div>
 
               <motion.div variants={scrollReveal} transition={{ delay: 0.2 }}>
                 <Typography variant="body" className="text-lg text-foreground/80 max-w-2xl mx-auto">
-                  I'm always excited to take on new challenges and collaborate on innovative projects.
-                  Whether you have an idea or need help bringing your vision to life, let's connect!
+                I&apos;m always excited to take on new challenges and collaborate on innovative projects.
+                Whether you have an idea or need help bringing your vision to life, let&apos;s connect!
                 </Typography>
               </motion.div>
             </div>
@@ -553,7 +531,7 @@ export function CustomAboutPage() {
                   My Mission
                 </Typography>
                 <Typography variant="body" className="text-xl leading-relaxed text-foreground/80">
-                  {personalInfo.mission}
+                  &ldquo;{personalInfo.mission}&rdquo;
                 </Typography>
               </Card>
             </motion.div>

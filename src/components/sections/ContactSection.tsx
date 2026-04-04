@@ -20,7 +20,7 @@ export function ContactSection() {
   const { ref: sectionRef, isIntersecting } = useIntersectionObserver({
     threshold: 0.3,
     triggerOnce: true
-  });
+  }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
 
   // Apply image reveal animations and link accent animations
   useEffect(() => {
@@ -201,7 +201,7 @@ export function ContactSection() {
   ];
 
   return (
-    <div ref={sectionRef as any}>
+    <div ref={sectionRef}>
       <Section
         id="contact"
         className="contact-section fade-in-section grid-pattern-subtle relative overflow-hidden"
@@ -237,7 +237,7 @@ export function ContactSection() {
           >
             <BreathingGlow intensity="low" className="inline-block">
               <Typography variant="heading" className="text-reveal">
-                Let's Create Together
+                Let&apos;s Create Together
               </Typography>
             </BreathingGlow>
           </motion.div>
@@ -251,9 +251,9 @@ export function ContactSection() {
             className="max-w-3xl mx-auto"
           >
             <Typography variant="body" className="text-foreground/80 text-lg leading-relaxed">
-              I'm always excited to connect with fellow developers, potential collaborators, 
+              I&apos;m always excited to connect with fellow developers, potential collaborators,
               and anyone passionate about technology. Whether you have a project idea, 
-              want to discuss development, or just want to say hello – I'd love to hear from you!
+              want to discuss development, or just want to say hello – I&apos;d love to hear from you!
             </Typography>
           </motion.div>
         </div>
@@ -271,20 +271,20 @@ export function ContactSection() {
               key={action.title}
               variants={scrollReveal}
               transition={{ delay: index * 0.1 }}
-              className="bg-background/50 backdrop-blur-sm rounded-2xl p-6 border-[3px] border-[#8b635c]/50 hover:border-[#8b635c]/80 transition-all duration-300 group"
+              className="bg-white rounded-2xl p-6 border-[3px] border-[#60594d] shadow-pop hover:shadow-pop-lg transition-all duration-300 group"
             >
               <div className="space-y-4">
-                <Typography variant="subheading" className="text-foreground group-hover:text-[#8b635c] transition-colors">
+                <Typography variant="subheading" className="text-[#60594d] font-black uppercase group-hover:text-[#8b635c] transition-colors">
                   {action.title}
                 </Typography>
-                <Typography variant="body" className="text-foreground/90 text-sm leading-relaxed">
+                <Typography variant="body" className="text-[#60594d]/90 text-sm leading-relaxed">
                   {action.description}
                 </Typography>
                 <Button 
                   href={action.href} 
                   variant="ghost" 
                   size="sm"
-                  className="w-full"
+                  className="w-full !border-[#60594d]"
                 >
                   {action.action}
                 </Button>
@@ -308,12 +308,15 @@ export function ContactSection() {
                 Send me a message
               </Typography>
               <Typography variant="body" className="text-foreground/70">
-                Fill out the form below and I'll get back to you as soon as possible.
+                Fill out the form below and I&apos;ll get back to you as soon as possible.
               </Typography>
             </div>
             
-            <div className="bg-background/30 backdrop-blur-sm rounded-2xl p-8 border-[3px] border-[#8b635c]/60">
-              <ContactForm />
+            <div className="bg-[#ddd78d]/20 border-[3px] border-[#60594d] rounded-2xl p-8 shadow-pop relative overflow-hidden">
+              <div className="absolute inset-0 halftone-pattern-subtle opacity-10 pointer-events-none" />
+              <div className="relative z-10">
+                <ContactForm />
+              </div>
             </div>
           </motion.div>
 
@@ -387,14 +390,14 @@ export function ContactSection() {
                       rel="noopener noreferrer"
                       variants={scrollReveal}
                       transition={{ delay: index * 0.1 }}
-                      className="bg-surface/30 backdrop-blur-sm rounded-xl p-4 border-[3px] border-[#8b635c]/50 hover:border-[#8b635c]/80 hover:bg-surface/50 transition-all duration-300 group block"
+                      className="bg-white rounded-xl p-4 border-[3px] border-[#60594d] shadow-pop hover:shadow-pop-lg transition-all duration-300 group block"
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.98 }}
                     >
                       <div className="flex items-center gap-3">
                         <IconComponent className="text-[#8b635c] group-hover:scale-110 transition-transform" size={20} />
                         <div>
-                          <div className="font-medium text-foreground group-hover:text-[#8b635c] transition-colors">
+                          <div className="font-black text-[#60594d] uppercase tracking-wide group-hover:text-[#8b635c] transition-colors">
                             {link.name}
                           </div>
                           <div className="text-sm text-foreground/80">

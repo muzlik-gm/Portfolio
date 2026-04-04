@@ -10,26 +10,27 @@ export function Footer() {
 
   return (
     <motion.footer
-      className="relative bg-surface/20 border-t-2 border-accent/30 py-12"
+      className="relative bg-[#60594d] border-t-[4px] border-[#dcbf85] py-12 text-white overflow-hidden"
       variants={scrollReveal}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true }}
     >
+      <div className="absolute inset-0 halftone-pattern-subtle opacity-10 pointer-events-none" />
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           {/* Brand */}
-          <div className="text-center md:text-left">
-            <Typography variant="subheading" className="text-accent mb-2">
+          <div className="text-center md:text-left relative z-10">
+            <Typography variant="subheading" className="text-[#ddd78d] font-black uppercase mb-2">
               Hamza
             </Typography>
-            <Typography variant="body" className="text-foreground/60 text-sm">
+            <Typography variant="body" className="text-white/60 text-sm uppercase tracking-widest font-bold">
               Web & Game Developer
             </Typography>
           </div>
 
           {/* Quick Links */}
-          <div className="text-center">
+          <div className="text-center relative z-10">
             <div className="flex justify-center gap-6">
               {[
                 { label: "About", href: "#about" },
@@ -39,7 +40,7 @@ export function Footer() {
                 <motion.a
                   key={link.label}
                   href={link.href}
-                  className="text-foreground/60 hover:text-accent transition-colors text-sm"
+                  className="text-white/70 hover:text-[#ddd78d] transition-colors text-xs font-black uppercase tracking-tighter"
                   whileHover={{ y: -2 }}
                   transition={{ duration: 0.2 }}
                 >

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useCallback } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { animate, Timeline } from "animejs";
+import { Timeline } from "animejs";
 
 // Register ScrollTrigger plugin
 if (typeof window !== "undefined") {

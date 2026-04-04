@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Section, Typography, Button, Card, TechStack } from "@/components/ui";
 import { ProjectImage } from "@/components/ui/ProjectImage";
 import { projects, Project } from "@/data/projects";
-import { staggerContainer, scrollReveal, createCardRevealAnimation } from "@/lib/animations";
+import { scrollReveal, createCardRevealAnimation } from "@/lib/animations";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -20,7 +20,7 @@ export function ProjectsSection() {
   const { ref: sectionRef, isIntersecting } = useIntersectionObserver({
     threshold: 0.2,
     triggerOnce: true
-  });
+  }) as { ref: React.RefObject<HTMLDivElement>; isIntersecting: boolean };
 
   // Simplified card animations for performance
   useEffect(() => {
@@ -44,7 +44,7 @@ export function ProjectsSection() {
     : projects.filter(project => project.category === selectedCategory);
 
   return (
-    <div ref={sectionRef as any}>
+    <div ref={sectionRef}>
       <Section
         id="projects"
         className="projects-section fade-in-section grid-pattern"
@@ -88,15 +88,15 @@ export function ProjectsSection() {
           viewport={{ once: true }}
           transition={{ delay: 0.4 }}
         >
-          <div className="flex bg-surface/50 backdrop-blur-sm rounded-2xl p-2 border border-accent/30">
+          <div className="flex bg-white rounded-2xl p-2 border-[3px] border-[#60594d] shadow-pop">
             {categories.map((category) => (
               <button
                 key={category.id}
-                onClick={() => setSelectedCategory(category.id as any)}
-                className={`px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
+                onClick={() => setSelectedCategory(category.id as "all" | "web" | "game")}
+                className={`px-6 py-3 rounded-xl font-black uppercase tracking-wider transition-all duration-150 ${
                   selectedCategory === category.id
-                    ? "bg-accent text-background shadow-soft"
-                    : "text-foreground/70 hover:text-foreground hover:bg-surface/50"
+                    ? "bg-[#8b635c] text-white shadow-pop-accent -translate-y-1 -translate-x-1"
+                    : "text-[#60594d]/70 hover:text-[#60594d] hover:bg-[#dcbf85]/20"
                 }`}
               >
                 {category.label}
@@ -161,16 +161,15 @@ function ProjectCard({
       variants={cardVariants}
       className="project-card group cursor-pointer"
       onClick={onClick}
-      whileHover={{ y: -8 }}
       transition={{ 
         delay: index * 0.1,
         duration: 0.8, 
-        ease: [0.25, 0.46, 0.45, 0.94] as any
+        ease: [0.25, 0.46, 0.45, 0.94] as [number, number, number, number]
       }}
     >
-      <Card className="h-full overflow-hidden bg-background/50 border-accent/40 hover:border-accent/60 hover:shadow-medium">
+      <Card className="h-full overflow-hidden bg-white border-[3px] border-[#60594d] shadow-pop hover:shadow-pop-lg transition-all">
         {/* Project Visual */}
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-48 overflow-hidden border-b-[3px] border-[#60594d]">
           <ProjectImage 
             projectId={project.id}
             title={project.title}
@@ -183,19 +182,19 @@ function ProjectCard({
           {/* Badges Container */}
           <div className="absolute top-4 left-4 right-4 flex justify-between items-start">
             {/* Status Badge */}
-            <span className={`px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm ${
+            <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter border-2 border-[#60594d] shadow-pop ${
               project.status === 'live' 
-                ? 'bg-green-500/20 text-green-600 border border-green-500/30'
+                ? 'bg-[#93a29b] text-white'
                 : project.status === 'development'
-                ? 'bg-yellow-500/20 text-yellow-600 border border-yellow-500/30'
-                : 'bg-red-500/20 text-red-600 border border-red-500/30'
+                ? 'bg-[#dcbf85] text-[#60594d]'
+                : 'bg-[#8b635c] text-white'
             }`}>
               {project.status === 'live' ? 'Live' : project.status === 'development' ? 'In Dev' : 'Terminated'}
             </span>
 
             {/* Featured Badge */}
             {project.featured && (
-              <span className="px-3 py-1 rounded-full text-xs font-medium bg-accent/20 text-accent border border-accent/30 backdrop-blur-sm">
+              <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter bg-[#ddd78d] text-[#60594d] border-2 border-[#60594d] shadow-pop">
                 Featured
               </span>
             )}
@@ -279,13 +278,6 @@ function ProjectModal({
   project: Project;
   onClose: () => void;
 }) {
-  // Handle keyboard events for accessibility
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      onClose();
-    }
-  };
-
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -293,7 +285,6 @@ function ProjectModal({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      onKeyDown={handleKeyDown}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
@@ -303,7 +294,7 @@ function ProjectModal({
 
       {/* Modal Content */}
       <motion.div
-        className="relative bg-background border-2 border-accent rounded-3xl p-8 max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-strong focus:outline-none"
+        className="relative bg-white border-[4px] border-[#60594d] rounded-3xl p-8 max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-pop-lg focus:outline-none"
         initial={{ scale: 0.9, y: 20 }}
         animate={{ scale: 1, y: 0 }}
         exit={{ scale: 0.9, y: 20 }}

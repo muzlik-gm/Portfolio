@@ -269,11 +269,38 @@ select:focus {
   background-size: 50px 50px;
 }
 
+/* Halftone Pattern for Toon Effect */
+.halftone-pattern {
+  background-image: radial-gradient(#60594d 10%, transparent 11%);
+  background-size: 10px 10px;
+}
+
+.halftone-pattern-subtle {
+  background-image: radial-gradient(rgba(96, 89, 77, 0.1) 10%, transparent 11%);
+  background-size: 8px 8px;
+}
+
+/* Pop Text Shadow */
+.text-pop {
+  text-shadow: 2px 2px 0px #60594d;
+}
+
+.text-pop-lg {
+  text-shadow: 4px 4px 0px #60594d;
+}
+
+/* Snappy Transitions */
+.snappy-transition {
+  transition: all 0.15s cubic-bezier(0, 0, 0.2, 1);
+}
+
 /* Ensure grid doesn't interfere with content */
 .grid-pattern,
 .grid-pattern-lg,
 .grid-pattern-dots,
-.grid-pattern-subtle {
+.grid-pattern-subtle,
+.halftone-pattern,
+.halftone-pattern-subtle {
   background-attachment: fixed;
 }
 

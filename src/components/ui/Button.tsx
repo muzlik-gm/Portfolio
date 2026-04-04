@@ -1,17 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ReactNode, useRef, useEffect } from "react";
-import { theme, motionVariants } from "@/lib/theme";
+import { ReactNode, useRef } from "react";
+import { motionVariants } from "@/lib/theme";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-// @ts-ignore - Anime.js has complex module structure
-import { animate } from "animejs";
 
 interface ButtonProps {
   children: ReactNode;
   variant?: "primary" | "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
-  onClick?: (e?: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   href?: string;
   className?: string;
   disabled?: boolean;
@@ -33,9 +31,9 @@ export function Button({
   const baseClasses = "inline-flex items-center justify-center font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variantClasses = {
-    primary: "bg-[#8b635c] text-[#fafaf9] font-semibold hover:bg-[#8b635c]/80 shadow-md hover:shadow-lg border-[3px] border-[#8b635c]",
-    secondary: "bg-background border-[3px] border-[#8b635c] text-foreground hover:bg-[#8b635c]/10 font-medium shadow-sm hover:shadow-md",
-    ghost: "text-foreground hover:text-[#8b635c] hover:bg-surface/50 border-2 border-[#8b635c]/40 hover:border-[#8b635c]/70"
+    primary: "bg-[#8b635c] text-[#fafaf9] font-semibold border-[3px] border-[#60594d] shadow-pop hover:shadow-pop-lg hover:-translate-y-1 hover:-translate-x-1 active:translate-y-0 active:translate-x-0 transition-all duration-150",
+    secondary: "bg-background border-[3px] border-[#60594d] text-foreground font-medium shadow-pop hover:shadow-pop-lg hover:-translate-y-1 hover:-translate-x-1 active:translate-y-0 active:translate-x-0 transition-all duration-150",
+    ghost: "text-foreground hover:text-[#8b635c] border-[3px] border-[#60594d]/40 hover:border-[#60594d] hover:bg-surface/50 transition-all duration-150"
   };
   
   const sizeClasses = {
@@ -48,8 +46,6 @@ export function Button({
 
   const MotionComponent = motion.button;
 
-  // Removed anime.js animations for better performance - using CSS transitions instead
-  
   if (href) {
     return (
       <motion.a
@@ -58,9 +54,9 @@ export function Button({
         className={`${classes} relative overflow-hidden`}
         variants={motionVariants.gentleLift}
         initial="rest"
-        whileHover={prefersReducedMotion ? undefined : "hover"}
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] as any }}
+        whileHover={prefersReducedMotion ? "rest" : "hover"}
+        whileTap={prefersReducedMotion ? "rest" : { scale: 0.98 }}
+        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] } as Record<string, number | string | number[]>}
         target={href.startsWith("http") ? "_blank" : undefined}
         rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       >
@@ -79,7 +75,7 @@ export function Button({
       initial="rest"
       whileHover={disabled || prefersReducedMotion ? "rest" : "hover"}
       whileTap={disabled || prefersReducedMotion ? "rest" : { scale: 0.98 }}
-      transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] as any }}
+      transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] } as Record<string, number | string | number[]>}
     >
       <span className="relative z-10">{children}</span>
     </MotionComponent>

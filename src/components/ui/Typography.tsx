@@ -5,7 +5,7 @@ import { ReactNode, ElementType } from "react";
 
 interface TypographyProps {
   children: ReactNode;
-  variant?: "hero" | "heading" | "subheading" | "body" | "caption";
+  variant?: "hero" | "heading" | "subheading" | "body" | "caption" | "pop";
   className?: string;
   animate?: boolean;
   as?: ElementType;
@@ -19,19 +19,21 @@ export function Typography({
   as 
 }: TypographyProps) {
   const variantClasses = {
-    hero: "typography-hero font-semibold text-foreground",
-    heading: "typography-heading font-medium text-foreground",
-    subheading: "typography-subheading font-medium text-foreground",
+    hero: "typography-hero font-bold text-foreground text-pop-lg",
+    heading: "typography-heading font-bold text-foreground text-pop",
+    subheading: "typography-subheading font-semibold text-foreground",
     body: "typography-body text-foreground/90",
-    caption: "text-sm text-foreground/70"
+    caption: "text-sm text-foreground/70",
+    pop: "typography-heading font-black text-foreground uppercase tracking-tighter text-pop-lg"
   };
   
-  const defaultTags = {
+  const defaultTags: Record<string, ElementType> = {
     hero: "h1",
     heading: "h2", 
     subheading: "h3",
     body: "p",
-    caption: "span"
+    caption: "span",
+    pop: "h2"
   };
   
   const Component = as || defaultTags[variant];

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Icon } from "@/components/ui";
 import { scrollToElement } from "@/lib/utils";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
@@ -112,50 +112,36 @@ export function Navigation({ className = "" }: NavigationProps) {
         <motion.div
           className={`flex items-center justify-between py-4 transition-all duration-300 ${
             isScrolled 
-              ? "bg-background/80 backdrop-blur-md rounded-2xl mt-4 px-6 shadow-soft border-2 border-accent/30" 
+              ? "bg-white border-[3px] border-[#60594d] rounded-2xl mt-4 px-6 shadow-pop"
               : "bg-transparent"
           }`}
           layout
         >
           {/* Logo */}
           <motion.div
-            className="text-xl font-semibold text-foreground"
-            whileHover={{ scale: 1.05 }}
+            className="bg-[#8b635c] text-white px-4 py-1 rounded-lg border-[3px] border-[#60594d] shadow-pop-sm text-xl font-black uppercase tracking-tighter"
+            whileHover={{ scale: 1.05, x: -2, y: -2, boxShadow: "4px 4px 0px 0px #60594d" }}
             transition={{ duration: 0.2 }}
           >
             Hamza
           </motion.div>
 
           {/* Navigation Items */}
-          <div className="flex items-center space-x-8">
+          <div className="flex items-center space-x-4">
             {navigationItems.map((item) => (
               <motion.button
                 key={item.id}
                 onClick={() => handleNavClick(item)}
                 aria-current={activeSection === item.id ? "page" : undefined}
-                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                className={`relative px-4 py-2 text-xs font-black uppercase tracking-widest transition-all duration-200 ${
                   activeSection === item.id 
-                    ? "text-[#8b635c]" 
-                    : "text-foreground/70 hover:text-foreground"
+                    ? "text-[#60594d] bg-[#dcbf85] border-[3px] border-[#60594d] shadow-pop-sm rounded-xl -translate-y-1 -translate-x-1"
+                    : "text-[#60594d]/70 hover:text-[#60594d] hover:bg-[#dcbf85]/20 rounded-xl"
                 }`}
-                whileHover={prefersReducedMotion ? {} : { y: -2 }}
+                whileHover={prefersReducedMotion || activeSection === item.id ? {} : { y: -1 }}
                 whileTap={prefersReducedMotion ? {} : { y: 0 }}
               >
                 {item.label}
-                
-                {/* Active indicator */}
-                <AnimatePresence>
-                  {activeSection === item.id && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8b635c] rounded-full"
-                      layoutId="activeIndicator"
-                      initial={{ opacity: 0, scaleX: 0 }}
-                      animate={{ opacity: 1, scaleX: 1 }}
-                      exit={{ opacity: 0, scaleX: 0 }}
-                      transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                    />
-                  )}
-                </AnimatePresence>
               </motion.button>
             ))}
           </div>
@@ -183,7 +169,7 @@ function MobileNavigation({
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
-      <div className="bg-background/90 backdrop-blur-md rounded-2xl border-2 border-accent/40 shadow-medium">
+      <div className="bg-white rounded-2xl border-[3px] border-[#60594d] shadow-pop">
         <div className="flex items-center justify-around py-3">
           {navigationItems.map((item) => (
             <motion.button

@@ -69,6 +69,9 @@ const config: Config = {
         "soft": "0 4px 20px rgba(139, 99, 92, 0.1)",
         "medium": "0 8px 30px rgba(139, 99, 92, 0.15)",
         "strong": "0 20px 40px rgba(139, 99, 92, 0.2)",
+        "pop": "4px 4px 0px 0px #60594d",
+        "pop-lg": "8px 8px 0px 0px #60594d",
+        "pop-accent": "4px 4px 0px 0px #8b635c",
       },
       transitionTimingFunction: {
         "smooth": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
