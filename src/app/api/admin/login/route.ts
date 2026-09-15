@@ -15,10 +15,8 @@ interface LoginRequest {
 
 export async function POST(request: NextRequest) {
     try {
-      console.log('[LOGIN API] Login attempt received');
       // Parse and validate request body
       const body = await request.json();
-      console.log('[LOGIN API] Request body parsed');
       const validatedData: LoginRequest = validateData(
         z.object({
           email: emailSchema,
@@ -26,12 +24,10 @@ export async function POST(request: NextRequest) {
         }),
         body
       );
-      console.log('[LOGIN API] Data validated for email:', validatedData.email);
 
       // Check if account should be locked due to failed attempts
       const accountShouldBeLocked = await shouldLockAccount(validatedData.email);
       if (accountShouldBeLocked) {
-        console.log('[LOGIN API] Account locked due to failed attempts');
         await logSecurityEvent({
           email: validatedData.email,
           eventType: 'account_locked',
@@ -44,17 +40,14 @@ export async function POST(request: NextRequest) {
 
       // Connect to database
       await dbConnect();
-      console.log('[LOGIN API] Database connected');
 
       // Find user by email with safe database operation
       const user = await safeDbOperation(
         () => User.findOne({ email: validatedData.email }),
         'Failed to find user'
       );
-      console.log('[LOGIN API] User lookup result:', user ? 'found' : 'not found');
 
       if (!user || !user.isActive) {
-        console.log('[LOGIN API] User not found or inactive');
         // Log failed login attempt
         await logSecurityEvent({
           email: validatedData.email,
@@ -65,14 +58,10 @@ export async function POST(request: NextRequest) {
         });
         throw new AuthenticationError('Invalid email or password');
       }
-
-      console.log('[LOGIN API] User found, verifying password');
       // Verify password
       const isPasswordValid = await verifyPassword(validatedData.password, user.password);
-      console.log('[LOGIN API] Password verification result:', isPasswordValid);
 
       if (!isPasswordValid) {
-        console.log('[LOGIN API] Password verification failed');
         // Log failed login attempt
         await logSecurityEvent({
           userId: user._id.toString(),
@@ -85,19 +74,14 @@ export async function POST(request: NextRequest) {
         throw new AuthenticationError('Invalid email or password');
       }
 
-      console.log('[LOGIN API] Password verified, updating last login');
-
      // Update last login with safe database operation
      await safeDbOperation(async () => {
        user.lastLogin = new Date();
        return await user.save();
      }, 'Failed to update last login');
-     console.log('[LOGIN API] Last login updated');
 
      // Convert Mongoose document to plain object to avoid DataCloneError
-     console.log('[LOGIN API] Converting user document to plain object');
      const userObject = user.toObject ? user.toObject() : user;
-     console.log('[LOGIN API] User object type after conversion:', typeof userObject, 'has _id:', !!userObject._id);
 
      // Log successful login
      await logSecurityEvent({
@@ -110,7 +94,6 @@ export async function POST(request: NextRequest) {
      });
 
      // Generate JWT token
-     console.log('[LOGIN API] Generating JWT token');
      const token = await generateToken({
        id: userObject._id.toString(),
        email: userObject.email,
@@ -119,9 +102,6 @@ export async function POST(request: NextRequest) {
        firstName: userObject.firstName,
        lastName: userObject.lastName,
      });
-     console.log('[LOGIN API] Token generated successfully');
-
-     console.log('[LOGIN API] Login successful, setting cookie and returning response');
      const response = NextResponse.json({
        success: true,
        data: {

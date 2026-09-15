@@ -1,6 +1,5 @@
 "use client";
 
-import { Section, Typography } from "@/components/ui";
 import LogoLoop from "@/components/ui/LogoLoop";
 import { 
   SiReact, 
@@ -30,20 +29,22 @@ const techLogos = [
 
 export function TechnologiesSection() {
   return (
-    <div className="relative bg-surface/20 py-4">
+    <div className="relative bg-transparent py-4">
       <div className="container mx-auto">
         {/* Logo Loop - No text, just icons */}
         <div className="relative" style={{ height: '60px', overflow: 'hidden' }}>
           <LogoLoop
             logos={techLogos}
-            speed={60}
+            // Speed in pixels per second. The loop measures its own track
+            // width, so 30 is a calm, constant speed on every screen size.
+            speed={30}
             direction="left"
             logoHeight={36}
             gap={40}
-            hoverSpeed={10}
+            pauseOnHover
             scaleOnHover
             fadeOut
-            fadeOutColor="#fafaf9"
+            fadeOutColor="var(--background)"
             ariaLabel="Technology stack"
           />
         </div>

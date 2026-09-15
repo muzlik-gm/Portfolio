@@ -47,7 +47,37 @@ const getTechIcon = (tech: string): keyof typeof LucideIcons => {
     "VS Code": "Code",
     "Vercel": "Triangle",
     "Unity": "Gamepad2",
-    "C#": "FileCode2"
+    "C#": "FileCode2",
+
+    // Minecraft / JVM
+    "Java": "Coffee",
+    "Paper API": "FileText",
+    "Spigot": "Plug",
+    "Bukkit": "Package",
+    "LuckPerms": "ShieldCheck",
+    "PlaceholderAPI": "Braces",
+    "WorldGuard": "Shield",
+    "ProtocolLib": "Radio",
+    "Maven": "Package",
+    "Blockbench": "Box",
+    "Resource Pack": "Package",
+    "JUnit": "TestTube",
+    "bStats": "BarChart3",
+    "VFX": "Sparkles",
+    "JSON": "Braces",
+
+    // Platform & APIs
+    "Discord.js": "MessagesSquare",
+    "WebSocket": "RadioTower",
+    "REST API": "Globe",
+    "GitHub Actions": "Workflow",
+    "SQLite": "Database",
+    "NextAuth.js": "KeyRound",
+    "Stripe": "CreditCard",
+    "Zod": "ShieldCheck",
+    "Jest": "TestTube",
+    "Puppeteer": "Bot",
+    "Supabase": "Database"
   };
 
   return techMap[tech] || "Wrench"; // Generic fallback

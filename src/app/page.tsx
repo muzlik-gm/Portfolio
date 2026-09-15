@@ -16,11 +16,10 @@ export default function Home() {
       /> */}
       
       <HeroSection />
-      <SectionDivider type="layered-wave" />
-      
       <TechnologiesSection />
+
       <SectionDivider type="wave" flip />
-      
+
       <AboutSection />
       <SectionDivider type="wave" flip />
       

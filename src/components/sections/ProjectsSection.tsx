@@ -175,6 +175,8 @@ function ProjectCard({
             projectId={project.id}
             title={project.title}
             category={project.category}
+            imageUrl={project.imageUrl}
+            isPlugin={project.isPlugin}
             className="w-full h-full"
           />
           
@@ -192,6 +194,13 @@ function ProjectCard({
             }`}>
               {project.status === 'live' ? 'Live' : project.status === 'development' ? 'In Dev' : 'Terminated'}
             </span>
+
+            {/* Plugin Pill */}
+            {project.isPlugin && (
+              <span className="px-3 py-1 rounded-full text-xs font-medium bg-primary/20 text-primary border border-primary/30 backdrop-blur-sm">
+                Plugin
+              </span>
+            )}
 
             {/* Featured Badge */}
             {project.featured && (
@@ -334,7 +343,7 @@ function ProjectModal({
           </div>
 
           {/* Description */}
-          <Typography variant="body" className="text-foreground/80 leading-relaxed">
+          <Typography variant="body" className="!text-sm text-foreground/80 leading-relaxed max-w-prose">
             {project.longDescription}
           </Typography>
 
@@ -352,12 +361,16 @@ function ProjectModal({
               <Button href={project.liveUrl} className="flex-1">
                 View Live Project
               </Button>
+            ) : project.githubUrl ? (
+              <Button href={project.githubUrl} className="flex-1">
+                View Code
+              </Button>
             ) : (
               <Button className="flex-1 opacity-50 cursor-not-allowed" disabled>
                 {project.status === 'archived' ? 'Project Terminated' : 'Unavailable'}
               </Button>
             )}
-            {project.githubUrl && (
+            {project.githubUrl && project.liveUrl && (
               <Button variant="secondary" href={project.githubUrl} className="flex-1">
                 View Code
               </Button>

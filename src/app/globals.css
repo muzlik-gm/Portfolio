@@ -4,6 +4,16 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* LCT Mogi — free display face by Lokal Container (SIL OFL 1.1) */
+/* Used for hero headers only */
+@font-face {
+  font-family: "LCT Mogi";
+  src: url("/fonts/LCTMogi-B.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Brand Colors - Explicit Hex for maximum compatibility and visibility */
   --color-flax: #ddd78d;
@@ -80,8 +90,13 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  /* Shorten one-shot animations, but never fast-forward an endless one:
+     `0.01ms` on an `infinite` animation replays it ~100,000x/second, which is
+     exactly what made the tech marquee look like it was flying. The marquee
+     itself is excluded so the decorative loop keeps moving at its real speed. */
+  *:not(.logo-loop-animate):not(.logo-loop-animate-vertical) {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -557,4 +572,10 @@ select:focus {
 
 .logo-loop-animate-vertical {
   animation: logo-scroll-vertical linear infinite;
+}
+
+/* Pause the marquee while it is hovered so logos stay readable/clickable. */
+.logo-loop-pausable:hover .logo-loop-animate,
+.logo-loop-pausable:hover .logo-loop-animate-vertical {
+  animation-play-state: paused;
 }

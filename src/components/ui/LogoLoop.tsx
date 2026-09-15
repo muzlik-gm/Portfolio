@@ -1,6 +1,6 @@
 "use client";
 
-import React from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 interface Logo {
   node?: React.ReactNode;
@@ -12,48 +12,129 @@ interface Logo {
 
 interface LogoLoopProps {
   logos: Logo[];
+  /** Scroll speed in pixels per second (constant on every screen size). */
   speed?: number;
   direction?: 'left' | 'right' | 'up' | 'down';
   logoHeight?: number;
   gap?: number;
-  hoverSpeed?: number;
+  /** Pause the loop while the pointer hovers it (default: true). */
+  pauseOnHover?: boolean;
   scaleOnHover?: boolean;
   fadeOut?: boolean;
   fadeOutColor?: string;
   ariaLabel?: string;
 }
 
+/**
+ * How many times the logo set is repeated inside the track.
+ * The animation translates the track by -50%, which is exactly half of these
+ * repeats, so the loop stays seamless on any viewport width.
+ */
+const REPEATS = 8;
+
 export default function LogoLoop({
   logos,
-  speed = 100,
+  speed = 40,
   direction = 'left',
   logoHeight = 48,
   gap = 40,
-  hoverSpeed = 0,
+  pauseOnHover = true,
   scaleOnHover = false,
   fadeOut = false,
-  fadeOutColor = '#ffffff',
+  fadeOutColor = 'var(--background)',
   ariaLabel = 'Logo carousel'
 }: LogoLoopProps) {
   const isHorizontal = direction === 'left' || direction === 'right';
-  
-  // Duplicate logos for seamless loop
-  const duplicatedLogos = [...logos, ...logos];
-  
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [duration, setDuration] = useState<number | null>(null);
+
+  const repeatedLogos = useMemo(
+    () => Array.from({ length: REPEATS }, () => logos).flat(),
+    [logos]
+  );
+
+  // Turn the requested speed (px/s) into an animation duration, so the marquee
+  // travels at the same real speed regardless of how wide the track is.
+  const measure = useCallback(() => {
+    const track = trackRef.current;
+    if (!track || speed <= 0) {
+      setDuration(null);
+      return;
+    }
+
+    // One full loop moves the track by half of its length, so measure the gap
+    // between the first item and its counterpart in the second half. Real
+    // boxes are used instead of scrollWidth because the page applies a CSS
+    // `zoom`, which makes layout pixels and visible pixels differ.
+    const items = track.children;
+    const start = items[0]?.getBoundingClientRect();
+    const halfway = items[Math.floor(items.length / 2)]?.getBoundingClientRect();
+    if (!start || !halfway) {
+      setDuration(null);
+      return;
+    }
+
+    const loopDistance = isHorizontal
+      ? Math.abs(halfway.left - start.left)
+      : Math.abs(halfway.top - start.top);
+
+    if (loopDistance <= 0) {
+      setDuration(null);
+      return;
+    }
+
+    const next = loopDistance / speed;
+    // Only update when the value meaningfully changed, so the ResizeObserver
+    // never causes a redundant render.
+    setDuration((prev) => (prev !== null && Math.abs(prev - next) < 0.01 ? prev : next));
+  }, [isHorizontal, speed]);
+
+  useEffect(() => {
+    measure();
+
+    // The icons load asynchronously, so the track keeps changing width right
+    // after mount. A ResizeObserver re-runs the measurement until the layout
+    // settles, which keeps the on-screen speed exactly at `speed` px/s.
+    const track = trackRef.current;
+    const frame = requestAnimationFrame(measure);
+
+    let observer: ResizeObserver | undefined;
+    if (track && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(track);
+    }
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+    };
+  }, [measure]);
+
+  // The loop stays paused until the track width is known, which avoids a
+  // one-frame jump from a stale distance.
+  const isAnimated = duration !== null;
+
   return (
     <div
-      className="relative w-full h-full overflow-hidden"
+      className={`relative w-full h-full overflow-hidden ${pauseOnHover ? 'logo-loop-pausable' : ''}`}
       aria-label={ariaLabel}
     >
       <div
-        className={`flex ${isHorizontal ? 'flex-row' : 'flex-col'} ${isHorizontal ? 'logo-loop-animate' : 'logo-loop-animate-vertical'}`}
-        style={{
-          animationDuration: `${speed}s`,
-          animationDirection: direction === 'right' || direction === 'down' ? 'reverse' : 'normal',
-          willChange: 'transform',
-        }}
+        ref={trackRef}
+        className={`flex ${isHorizontal ? 'flex-row w-max' : 'flex-col w-full'} ${
+          isAnimated ? (isHorizontal ? 'logo-loop-animate' : 'logo-loop-animate-vertical') : ''
+        }`}
+        style={
+          isAnimated
+            ? {
+                animationDuration: `${duration}s`,
+                animationDirection: direction === 'right' || direction === 'down' ? 'reverse' : 'normal',
+                willChange: 'transform',
+              }
+            : undefined
+        }
       >
-        {duplicatedLogos.map((logo, index) => (
+        {repeatedLogos.map((logo, index) => (
           <div
             key={index}
             className={`flex-shrink-0 flex items-center justify-center ${

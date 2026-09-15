@@ -173,7 +173,7 @@ export function ContactSection() {
     },
     {
       name: "Discord",
-      href: "https://discord.gg/kJxqXqFF2N",
+      href: "https://discord.gg/3uKfheh9Vd",
       icon: "discord",
       description: "Chat about games & code"
     }

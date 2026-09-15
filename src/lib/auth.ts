@@ -21,7 +21,6 @@ export interface AdminUser {
 
 export async function verifyAdminToken(token: string): Promise<AdminUser | null> {
   try {
-    console.log('[AUTH] Verifying admin token');
     const jwtSecret = process.env.JWT_SECRET;
     if (!jwtSecret) {
       console.error('[AUTH] JWT_SECRET not configured');
@@ -30,7 +29,6 @@ export async function verifyAdminToken(token: string): Promise<AdminUser | null>
 
     const secret = new TextEncoder().encode(jwtSecret);
     const { payload } = await jose.jwtVerify(token, secret);
-    console.log('[AUTH] Raw payload from JWT:', JSON.stringify(payload, null, 2));
 
     // Map JWT payload fields to AdminUser interface
     const decoded: AdminUser = {
@@ -39,9 +37,6 @@ export async function verifyAdminToken(token: string): Promise<AdminUser | null>
       iat: payload.iat as number,
       exp: payload.exp as number,
     };
-
-    console.log('[AUTH] Decoded as AdminUser:', JSON.stringify(decoded, null, 2));
-    console.log('[AUTH] Admin token verified for user:', decoded.username);
     return decoded;
   } catch (error) {
     console.error("[AUTH] Admin token verification failed:", error);
@@ -78,14 +73,6 @@ export async function verifyPassword(password: string, hashedPassword: string): 
 
 // JWT token functions
 export async function generateToken(user: AuthUser): Promise<string> {
-  console.log('[AUTH] Generating token for user:', {
-    id: user.id,
-    email: user.email,
-    role: typeof user.role + ' - ' + JSON.stringify(user.role),
-    permissions: typeof user.permissions + ' - ' + JSON.stringify(user.permissions),
-    firstName: user.firstName,
-    lastName: user.lastName,
-  });
 
   const jwtSecret = process.env.JWT_SECRET;
   if (!jwtSecret) {
@@ -110,30 +97,15 @@ export async function generateToken(user: AuthUser): Promise<string> {
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('24h')
     .sign(secret);
-    console.log('[AUTH] Token generation successful');
     return jwt;
   } catch (error) {
-    console.error('[AUTH] Token generation failed at SignJWT:', error);
-    console.error('[AUTH] Payload inspection:', {
-      role: typeof user.role + ' - ' + JSON.stringify(user.role),
-      permissions: typeof user.permissions + ' - ' + JSON.stringify(user.permissions),
-      fullPayload: {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-        permissions: user.permissions,
-        firstName: user.firstName,
-        lastName: user.lastName,
-      }
-    });
+    console.error('[AUTH] Token generation failed:', error);
     throw error;
   }
 }
 
 export async function verifyToken(token: string): Promise<AuthUser | null> {
   try {
-    console.log('[AUTH] Verifying token in runtime:', typeof globalThis !== 'undefined' ? 'browser/edge' : 'node');
-    console.log('[AUTH] Verifying token');
     const jwtSecret = process.env.JWT_SECRET;
     if (!jwtSecret) {
       console.error('[AUTH] JWT_SECRET not configured');
@@ -143,8 +115,6 @@ export async function verifyToken(token: string): Promise<AuthUser | null> {
     const secret = new TextEncoder().encode(jwtSecret);
     const { payload } = await jose.jwtVerify(token, secret);
     const decoded = payload as unknown as AuthUser;
-    console.log('[AUTH] Token verified for user:', decoded.email);
-    console.log('[AUTH] About to call jwt.verify with token and secret');
     return decoded;
   } catch (error) {
     console.error("[AUTH] Token verification failed:", error);
@@ -185,7 +155,6 @@ export async function setAuthCookie(token: string) {
       maxAge: 60 * 60 * 24, // 24 hours
       path: '/'
     });
-    console.log('[AUTH] Token cookie set successfully');
     return response;
   } catch (error) {
     console.error('[AUTH] Failed to set auth cookie:', error);
@@ -196,7 +165,6 @@ export async function setAuthCookie(token: string) {
 export function getAuthCookie(request: NextRequest): string | null {
   try {
     const token = request.cookies.get('adminToken')?.value;
-    console.log('[AUTH] Token cookie retrieved:', token ? 'present' : 'missing');
     return token || null;
   } catch (error) {
     console.error('[AUTH] Failed to get auth cookie:', error);
@@ -207,7 +175,6 @@ export function getAuthCookie(request: NextRequest): string | null {
 export function clearAuthCookie(response: NextResponse) {
   try {
     response.cookies.delete('adminToken');
-    console.log('[AUTH] Token cookie cleared');
   } catch (error) {
     console.error('[AUTH] Failed to clear auth cookie:', error);
   }

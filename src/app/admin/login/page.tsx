@@ -22,7 +22,6 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setIsLoading(true);
     setError("");
-    console.log('[LOGIN PAGE] Submitting login with email:', credentials.email);
 
     try {
       const response = await fetch("/api/admin/login", {
@@ -34,17 +33,12 @@ export default function AdminLoginPage() {
       });
 
       const data = await response.json();
-      console.log('[LOGIN PAGE] Login response:', response.status, data);
 
       if (response.ok) {
-        console.log('[LOGIN PAGE] Login successful, cookie set by server');
-        console.log('[LOGIN PAGE] Response data structure:', JSON.stringify(data, null, 2));
-        console.log('[LOGIN PAGE] Redirecting to dashboard');
         // Token is now stored in httpOnly cookie by the server
         router.push("/admin/dashboard");
       } else {
-        console.log('[LOGIN PAGE] Login failed with message:', data.message);
-        setError(data.message || "Invalid credentials");
+        setError(data.error?.message || data.message || "Invalid credentials");
       }
     } catch (error) {
       console.error('[LOGIN PAGE] Login error:', error);

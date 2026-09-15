@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { WebVitals } from "@/components/performance";
 import { PersonStructuredData, WebsiteStructuredData } from "@/components/seo/StructuredData";
+import LoadingScreen from "@/components/ui/LoadingScreen";
 import "./globals.css";
 
 // Optimized font loading - only load weights actually used
@@ -77,6 +78,7 @@ export default function RootLayout({
         className={`${inter.variable} font-sans antialiased`}
       >
         <WebVitals />
+        <LoadingScreen />
         {children}
       </body>
     </html>

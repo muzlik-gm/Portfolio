@@ -110,52 +110,51 @@ export function Navigation({ className = "" }: NavigationProps) {
     >
       <div className="container mx-auto px-6">
         <motion.div
-          className={`flex items-center justify-between py-4 transition-all duration-300 ${
-            isScrolled 
-              ? "bg-background/80 backdrop-blur-md rounded-2xl mt-4 px-6 shadow-soft border-2 border-accent/30" 
-              : "bg-transparent"
+          className={`flex items-center justify-between py-3 transition-all duration-300 mt-4 px-6 rounded-2xl bg-background/70 backdrop-blur-md border-2 ${
+            isScrolled
+              ? "border-accent/30 shadow-soft"
+              : "border-accent/15 shadow-none"
           }`}
-          layout
         >
-          {/* Logo */}
-          <motion.div
-            className="text-xl font-semibold text-foreground"
-            whileHover={{ scale: 1.05 }}
+          {/* Logo - set in LCT Mogi to echo the hero headers */}
+          <motion.button
+            className="[font-family:'LCT_Mogi',serif] text-xl font-bold text-[#3d352c] tracking-wide"
+            whileHover={prefersReducedMotion ? {} : { scale: 1.05 }}
             transition={{ duration: 0.2 }}
+            onClick={() => handleNavClick(navigationItems[0])}
           >
             Hamza
-          </motion.div>
+          </motion.button>
 
           {/* Navigation Items */}
-          <div className="flex items-center space-x-8">
+          <div className="flex items-center space-x-1">
             {navigationItems.map((item) => (
               <motion.button
                 key={item.id}
                 onClick={() => handleNavClick(item)}
                 aria-current={activeSection === item.id ? "page" : undefined}
-                className={`relative px-4 py-2 text-sm font-medium transition-colors duration-300 ${
-                  activeSection === item.id 
-                    ? "text-[#8b635c]" 
+                className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors duration-300 ${
+                  activeSection === item.id
+                    ? "text-[#fafaf9]"
                     : "text-foreground/70 hover:text-foreground"
                 }`}
                 whileHover={prefersReducedMotion ? {} : { y: -2 }}
                 whileTap={prefersReducedMotion ? {} : { y: 0 }}
               >
-                {item.label}
-                
-                {/* Active indicator */}
+                {/* Active pill behind the label */}
                 <AnimatePresence>
                   {activeSection === item.id && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#8b635c] rounded-full"
+                    <motion.span
+                      className="absolute inset-0 bg-accent rounded-full"
                       layoutId="activeIndicator"
-                      initial={{ opacity: 0, scaleX: 0 }}
+                      initial={{ opacity: 0, scaleX: 0.6 }}
                       animate={{ opacity: 1, scaleX: 1 }}
-                      exit={{ opacity: 0, scaleX: 0 }}
+                      exit={{ opacity: 0, scaleX: 0.6 }}
                       transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
                     />
                   )}
                 </AnimatePresence>
+                <span className="relative z-10">{item.label}</span>
               </motion.button>
             ))}
           </div>

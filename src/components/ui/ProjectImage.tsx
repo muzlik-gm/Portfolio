@@ -6,12 +6,33 @@ interface ProjectImageProps {
   projectId: string;
   title: string;
   category: 'web' | 'game' | 'other';
+  /** Hero/gallery image — rendered for plugins (e.g. Modrinth artwork). */
+  imageUrl?: string;
+  /** Marks the project as a Minecraft plugin so it gets the artwork treatment. */
+  isPlugin?: boolean;
   className?: string;
 }
 
-export function ProjectImage({ projectId, title, category, className = "" }: ProjectImageProps) {
+export function ProjectImage({ projectId, title, category, imageUrl, isPlugin, className = "" }: ProjectImageProps) {
   // Generate meaningful visual representations for each project
   const getProjectVisual = () => {
+    // Minecraft plugins use their Modrinth hero/gallery artwork.
+    if (isPlugin && imageUrl) {
+      return (
+        <div className="relative w-full h-full overflow-hidden">
+          <img
+            src={imageUrl}
+            alt={`${title} plugin artwork`}
+            className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+          {/* Overlay gradient keeps the badges readable */}
+          <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-background/20" />
+        </div>
+      );
+    };
+
     switch (projectId) {
       case "super-team":
         return (
@@ -26,13 +47,16 @@ export function ProjectImage({ projectId, title, category, className = "" }: Pro
             {/* Overlay gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-blue-900/60 via-transparent to-transparent" />
             
-            {/* Status indicator */}
-            <div className="absolute top-2 right-2 bg-green-500/20 backdrop-blur-sm rounded-full px-2 py-1">
+            {/* Terminated status */}
+            <div className="absolute top-2 right-2 bg-red-500/20 backdrop-blur-sm rounded-full px-2 py-1">
               <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span className="text-xs text-green-300 font-medium">Live</span>
+                <div className="w-2 h-2 bg-red-400 rounded-full" />
+                <span className="text-xs text-red-300 font-medium">Terminated</span>
               </div>
             </div>
+
+            {/* Overlay to show it's terminated */}
+            <div className="absolute inset-0 bg-gray-900/20" />
           </div>
         );
 
@@ -49,6 +73,29 @@ export function ProjectImage({ projectId, title, category, className = "" }: Pro
             {/* Overlay gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-cyan-900/60 via-transparent to-transparent" />
             
+            {/* Terminated status */}
+            <div className="absolute top-2 right-2 bg-red-500/20 backdrop-blur-sm rounded-full px-2 py-1">
+              <div className="flex items-center gap-1">
+                <div className="w-2 h-2 bg-red-400 rounded-full" />
+                <span className="text-xs text-red-300 font-medium">Terminated</span>
+              </div>
+            </div>
+          </div>
+        );
+
+      case "snapweb":
+        return (
+          <div className="relative w-full h-full overflow-hidden">
+            {/* Actual project screenshot */}
+            <img
+              src="/projects/snapweb.png"
+              alt="SnapWeb project screenshot"
+              className="w-full h-full object-cover object-top"
+            />
+
+            {/* Overlay gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-cyan-900/60 via-transparent to-transparent" />
+
             {/* Status indicator */}
             <div className="absolute top-2 right-2 bg-green-500/20 backdrop-blur-sm rounded-full px-2 py-1">
               <div className="flex items-center gap-1">
@@ -72,11 +119,11 @@ export function ProjectImage({ projectId, title, category, className = "" }: Pro
             {/* Overlay gradient */}
             <div className="absolute inset-0 bg-gradient-to-t from-pink-900/60 via-transparent to-transparent" />
             
-            {/* Status indicator */}
-            <div className="absolute top-2 right-2 bg-green-500/20 backdrop-blur-sm rounded-full px-2 py-1">
+            {/* Terminated status */}
+            <div className="absolute top-2 right-2 bg-red-500/20 backdrop-blur-sm rounded-full px-2 py-1">
               <div className="flex items-center gap-1">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                <span className="text-xs text-green-300 font-medium">Live</span>
+                <div className="w-2 h-2 bg-red-400 rounded-full" />
+                <span className="text-xs text-red-300 font-medium">Terminated</span>
               </div>
             </div>
           </div>

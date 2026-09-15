@@ -231,9 +231,9 @@ export function AboutSection() {
               Journey Timeline
             </Typography>
             
-            <div className="relative px-4 md:px-0">
-              {/* Timeline Line - Hide on mobile, show on larger screens */}
-              <div className="hidden md:block absolute left-6 top-0 bottom-0 w-1 bg-accent/40 shadow-sm" />
+            <div className="relative pl-1 md:pl-0">
+              {/* Timeline Line - continuous, aligned with dot centers */}
+              <div className="absolute left-[23px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-accent/60 via-accent/40 to-accent/10 rounded-full" />
 
               {/* Timeline Items */}
               <div className="space-y-8 md:space-y-12">
@@ -242,22 +242,22 @@ export function AboutSection() {
                     key={`${item.year}-${index}`}
                     variants={scrollReveal}
                     transition={{ delay: index * 0.2 }}
-                    className="relative flex flex-col md:flex-row items-start gap-6 md:gap-8"
+                    className="relative flex items-start gap-5 md:gap-7"
                   >
-                    {/* Timeline Dot - Adjust positioning for mobile */}
-                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-accent shadow-md">
-                      <span className="text-accent font-bold text-sm">
+                    {/* Timeline Dot */}
+                    <div className="relative z-10 w-12 h-12 rounded-full flex items-center justify-center border-[3px] flex-shrink-0 bg-background border-accent shadow-md transition-transform duration-300 group-hover:scale-110">
+                      <span className="[font-family:'LCT_Mogi',serif] font-bold text-accent text-sm">
                         {item.year.slice(-2)}
                       </span>
                     </div>
 
-                    {/* Timeline Content - Full width on mobile, flex-1 on larger screens */}
-                    <div className="w-full md:flex-1 bg-background/80 backdrop-blur-md rounded-2xl p-6 md:p-8 border-2 border-accent/30 hover:border-accent/50 transition-all duration-300 shadow-soft hover:shadow-medium group">
+                    {/* Timeline Content */}
+                    <div className="flex-1 bg-background/80 backdrop-blur-md rounded-2xl p-5 md:p-6 border border-accent/25 hover:border-accent/50 transition-all duration-300 shadow-soft hover:shadow-medium hover:-translate-y-1 group">
                       <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
                         <Typography variant="body" className="font-semibold text-foreground">
                           {item.title}
                         </Typography>
-                        <span className="text-xs text-foreground/50 font-medium self-start sm:self-center">
+                        <span className="[font-family:'LCT_Mogi',serif] text-[11px] font-bold text-accent bg-accent/10 rounded-full px-2.5 py-0.5 self-start sm:self-center tracking-wide">
                           {item.year}
                         </span>
                       </div>

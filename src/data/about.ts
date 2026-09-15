@@ -31,32 +31,50 @@ export const personalInfo = {
 export const timeline: TimelineItem[] = [
   {
     year: "Early 2023",
-    title: "Started Programming",
-    description: "I started Programming and got very excited about that",
+    title: "Discovered Programming",
+    description: "I discovered programming and got completely hooked. I created multiple small projects purely to learn the ropes — none of them worth naming, but every one of them taught me something new.",
     type: "milestone"
   },
   {
     year: "Midst 2023",
     title: "Web Development Journey",
-    description: "Started learning HTML, CSS, and JavaScript. Built my first Simple website.",
+    description: "Started learning HTML, CSS, and JavaScript properly, and built my first simple websites.",
     type: "learning"
   },
   {
     year: "Early 2024",
     title: "React & Modern Frameworks",
-    description: "Started Learning multiple Frameworks like React & Vite (Mainly)",
+    description: "Started learning multiple frameworks like React & Vite (mainly).",
     type: "learning"
   },
   {
     year: "Midst 2024",
-    title: "Game Development Exploration",
-    description: "I found Game Developement interesting and started Learning Game Dev in my Free Time.",
-    type: "learning"
+    title: "Gamer Grove",
+    description: "Created Gamer Grove, an immersive gaming community platform — my first big full-stack project, and the one that pulled me into game development.",
+    type: "project"
   },
   {
     year: "2025",
     title: "Professional Projects",
-    description: "I started working on Full Stack Projects like Game-Grove, ZypherCloud and some other Projects for learning Purposes.",
+    description: "I started working on full-stack projects like Game-Grove, ZypherCloud and some other projects for learning purposes.",
+    type: "project"
+  },
+  {
+    year: "Late 2025",
+    title: "Focus Forge",
+    description: "Created Focus Forge — the codebase behind Forgrin, a deep-work SaaS platform with focus sessions, a Kanban board, productivity analytics and team workspaces.",
+    type: "project"
+  },
+  {
+    year: "Late 2025 – 2026",
+    title: "Plugin Development Era",
+    description: "Started creating Minecraft plugins: True Combat Manager, Muzlik's SMP Starter, MC-DC Whitelister, FrostMC and AnimeMagic — from combat abilities and SMP tooling to Discord bridges and anime-accurate magic systems.",
+    type: "project"
+  },
+  {
+    year: "2026",
+    title: "SnapWeb",
+    description: "Built and launched SnapWeb, a free website screenshot generator that captures pixel-perfect desktop, tablet and mobile views in seconds.",
     type: "project"
   }
 ];

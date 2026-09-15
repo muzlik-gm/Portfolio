@@ -13,9 +13,8 @@ import { SkipLink } from "@/components/accessibility";
 // Lazy load effects for better performance
 import dynamic from "next/dynamic";
 
-const LoadingAnimation = dynamic(() => import("@/components/effects/LoadingAnimation").then(mod => mod.LoadingAnimation), {
-  ssr: false
-});
+// NOTE: The old LoadingAnimation was replaced by the PulseRoll LoadingScreen
+// (mounted in src/app/layout.tsx).
 
 const AnimatedBackground = dynamic(() => import("@/components/effects/AnimatedBackground").then(mod => mod.AnimatedBackground), {
   ssr: false
@@ -48,9 +47,6 @@ export function Layout({ children }: LayoutProps) {
 
       {/* Performance optimized effects */}
       <Suspense fallback={null}>
-        {!prefersReducedMotion && (
-          <LoadingAnimation />
-        )}
         {!disableBackground && (
           <AnimatedBackground />
         )}
